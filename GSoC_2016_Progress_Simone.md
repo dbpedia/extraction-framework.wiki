@@ -3,6 +3,11 @@
 This project has the aim to build a module of the extraction framework with the capability of extract useful rdf formatted data from tables of a wiki page. This kind of structures are really particular: they convey data in a semi-structured way.
 The first approach is to take a domain with interesting data and build a python script to retrieve them out.
 
+## Mentors:
+* Marco Fossati
+* Claudia Diamantini
+* Domenico Potena
+* Emanuele Storti
 
 ## Project Timeline:
 
