@@ -5,8 +5,8 @@ _The project focuses on the extraction of relevant but hidden data which lies in
 
 ###Last Updates:
 [30th May] 
--There are 29581 English Wiki pages about Writers, including 90717 lists. 
--In italian there are 1177 pages about writers, including 3232 lists. 
+- There are 29581 English Wiki pages about Writers, including 90717 lists. 
+- In italian there are 1177 pages about writers, including 3232 lists. 
 It seems an interesting domain and I'm going to start from a writer and his lists of works (currently working on William Gibson).
 Other good candidates are directors and actors (with their lists of featured movies and awards).
 - 181790 English pages about directors, with 52114 lists
