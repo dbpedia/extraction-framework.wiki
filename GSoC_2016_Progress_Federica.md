@@ -4,6 +4,8 @@
 _The project focuses on the extraction of relevant but hidden data which lies inside lists in Wikipedia pages. The information is unstructured and thus cannot be easily used to form semantic statements and be integrated in the DBpedia ontology. Hence, the main task consists in creating a tool which can take one or more Wikipedia pages with lists within as an input and then construct appropriate mappings to be inserted in a DBpedia dataset. The extractor must prove to work well on a given domain and to have the ability to be expanded to reach generalization._
 
 ###Last Updates:
+[6th June] Currently working on cleaning and parsing as lists the data obtained by JSONpedia. Starting from page https://en.wikipedia.org/wiki/List_of_works_of_William_Gibson.
+
 [30th May] 
 - There are 29581 English Wiki pages about Writers, including 90717 lists. 
 - In italian there are 1177 pages about writers, including 3232 lists. 
@@ -12,9 +14,9 @@ Other good candidates are directors and actors (with their lists of featured mov
 - 181790 English pages about directors, with 52114 lists
 - 6326 Italian pages about directors, with 24957 lists
 
-[23th May] START OF CODING. Figuring out how to include and use JSONpedia on my project, as the online web service is often unavailable due to crawlers. I will use the online web service for now (http://jsonpedia.org/frontend/index.html)
+[23th May] START OF CODING. Figuring out how to include and use JSONpedia on my project, as the online web service is often unavailable due to crawlers. I will use the online web service for now (http://jsonpedia.org/frontend/index.html).
 
-[22nd May] ENDING OF BONDING PERIOD. I had a constant discussion and feedback with my mentors and made some preliminary analysis via the python script (statistics.py) available on the Table Extractor; I am ready to start coding. I have also installed the DBpedia extraction framework and made an extraction on italian wiki pages.
+[22nd May] ENDING OF BONDING PERIOD. I had a constant discussion and feedback with my mentors and made some preliminary analysis via the python script (statistics.py) available on the Table Extractor; I am ready to start coding. I have also installed the DBpedia extraction framework and performed an extraction on italian wiki pages to gain a better understanding of the framework.
 
 [19th May] Discussion with all co-mentors about suitable wiki domains for lists. We decided to further examine filmographies, bibliographies and related contexts such as lists of nominations and awards.
 
