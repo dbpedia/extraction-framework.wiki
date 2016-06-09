@@ -4,6 +4,9 @@
 _The project focuses on the extraction of relevant but hidden data which lies inside lists in Wikipedia pages. The information is unstructured and thus cannot be easily used to form semantic statements and be integrated in the DBpedia ontology. Hence, the main task consists in creating a tool which can take one or more Wikipedia pages with lists within as an input and then construct appropriate mappings to be inserted in a DBpedia dataset. The extractor must prove to work well on a given domain and to have the ability to be expanded to reach generalization._
 
 ###Last Updates:
+[9th June] Parser module completed. Successful on resources: [List of Works of William Gibson](https://en.wikipedia.org/wiki/List_of_works_of_William_Gibson), [english William Gibson](https://en.wikipedia.org/wiki/William_Gibson) and [italian William Gibson](https://it.wikipedia.org/wiki/William_Gibson)
+Now proceeding with further testing and figuring out how to implement next modules.
+
 [6th June] Currently working on cleaning and parsing as lists the data obtained by JSONpedia. Starting from page https://en.wikipedia.org/wiki/List_of_works_of_William_Gibson.
 
 [30th May] 
