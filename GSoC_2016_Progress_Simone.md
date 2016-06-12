@@ -14,8 +14,8 @@ The first approach is to take a domain with interesting data and build a python 
 **06/12/2016** - This week I have worked on the Analyzer module, on the statistics script and on the Selector. The statistics.py script now has a major update: it continues to call JSONpedia service until it gets back a useful response. Even if with this kind of concept time of execution can be really expanded, it is important to have clear results.
 
 **06/05/2016** - Selector Module completed. It takes 2 parameters: 
-- wiki_chapter e.g en/it/fr and so on. Default "en"
-- tag/where_clause to identify a collection of resources. Default "all" that stands for all wiki pages.
+- **wiki_chapter** e.g en/it/fr and so on. Default "en"
+- **tag**/**where_clause** to identify a collection of resources. Default "all" that stands for all wiki pages.
 Once the parameters has been tested the selector collects a list of resources and write them into a file (.txt).
 I guess it is useful to keep a trace of resources found by the selector and to make tests to modules that usually would be after this one (eg. the Analyzer).
 
