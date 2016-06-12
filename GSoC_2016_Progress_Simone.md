@@ -45,3 +45,18 @@ I guess it is useful to keep a trace of resources found by the selector and to m
 **04/27/2016** - Contact with mentor and co-mentors. I'm really excited to know that my project is starting to catch interest from community members.
 
 **04/22/2016** - My GSoC2016' proposal to DBpedia has been chosen! I can't wait to make first contact with community 
+
+***
+
+## Statistics about tables
+
+
+| Scope  |Chapter| # of resources | Tables | Resources lost |
+| ------------- | ------------- | :-------------: | :-------------: | :-------------: |
+| Actors  | EN  | 6621  | 3328  |6|
+| Actors  | IT | 1704  | 85  |96|
+| Writers  | EN | 29581 | 1690  |100|
+| Writers  | IT | 1177 | 11 |2|
+| Soccer Players  | EN  | 108202  | 29220  |189|
+| Motorcycle Riders | IT  | 1028  | 115  | 2|
+| Motorcycle Riders | EN  | 1780  | 2131  | 1|
