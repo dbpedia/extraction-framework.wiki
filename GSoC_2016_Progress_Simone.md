@@ -26,15 +26,15 @@ I guess it is useful to keep a trace of resources found by the selector and to m
 05/22/2016 - Little Report on CB period - The CB period is already over, but it was really useful: I have been able to contact my mentors with success. They helped a lot clarifying targets and strategies. They have been available immediately since the beginning of CB period. I had to email some other community members in order to get acquainted with tools they contributed to develop. I found out they were very helpful. I really hope this type of collaboration would last during all the GSoC. My firsts impressions are very positive. Let the real work begin!  
 
 05/19/2016 - Second Meeting - I show the statistics result to my mentors. As I was running out of domains idea, they helped me discussing which kind of Wiki pages could have major tables number ( or tables with more interesting infos). So my first step is to evaluate these domains either in it.wiki or in en.wiki: 
--Soccer Players
--Political Elections
--Music Artist’s Discography
--Writers
--Motorsports
--Drivers of motorsports
--Basketball seasons and Players
--Statistics on Awards (eg. Oscar, Nobel, Grammy and so on)
--Actors and filmographies
+- Soccer Players
+- Political Elections
+- Music Artist’s Discography
+- Writers
+- Motorsports
+- Drivers of motorsports
+- Basketball seasons and Players
+- Statistics on Awards (eg. Oscar, Nobel, Grammy and so on)
+- Actors and filmographies
 
 05/15/2016 - I have started a collaboration with Feddie to extend the capabilities of statistics.py. Now it has the possibility to count lists. We are working together on building up some extraction tools (extraction framework itself, JSONpedia) in order to run them from our own machines. This can be useful to edit parts of tools’ docs o maybe to make our own guide to them. 
 
