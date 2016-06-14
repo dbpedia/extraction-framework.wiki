@@ -9,7 +9,7 @@ _The project focuses on the extraction of relevant but hidden data which lies in
 [9th June] Parser module completed. Successful on resources: [List of Works of William Gibson](https://en.wikipedia.org/wiki/List_of_works_of_William_Gibson), [english William Gibson](https://en.wikipedia.org/wiki/William_Gibson) and [italian William Gibson](https://it.wikipedia.org/wiki/William_Gibson)
 Now proceeding with further testing and figuring out how to implement next modules.
 
-[6th June] Currently working on cleaning and parsing as lists the data obtained by JSONpedia. Starting from page https://en.wikipedia.org/wiki/List_of_works_of_William_Gibson.
+[6th June] Currently working on cleaning and parsing as lists the data obtained by [JSONpedia] (http://jsonpedia.org/frontend/index.html). Starting from page https://en.wikipedia.org/wiki/List_of_works_of_William_Gibson.
 
 [30th May] 
 - There are 29581 English Wiki pages about Writers, including 90717 lists. 
