@@ -4,7 +4,10 @@
 _The project focuses on the extraction of relevant but hidden data which lies inside lists in Wikipedia pages. The information is unstructured and thus cannot be easily used to form semantic statements and be integrated in the DBpedia ontology. Hence, the main task consists in creating a tool which can take one or more Wikipedia pages with lists within as an input and then construct appropriate mappings to be inserted in a DBpedia dataset. The extractor must prove to work well on a given domain and to have the ability to be expanded to reach generalization._
 
 ###Last Updates:
-[14th June] Working on Mapper module. I'm using [DBpedia Lookup service](https://github.com/dbpedia/lookup) to retrieve the URI represented by a given string. Unfortunately it only works for english language and after some tests I realized that it can't be used for section titles since the accuracy is too low. I'm considering now a new approach, different from my original idea.
+[18th June] Obtaining first results from writer pages in Italian and English. I used [Wikidata API](http://www.wikidata.org/w/api.php) to reconcile URIs and a sparql call to find the equivalent resource on DBpedia, as suggested by my mentor. I also used regex to extract relevant info from unstructured text contained in list elements.
+There is still much to do to refine this solution, but I think I'm on the right track :)
+
+[14th June] Working on Mapper module. I'm using [DBpedia Lookup service](http://github.com/dbpedia/lookup) to retrieve the URI represented by a given string. Unfortunately it only works for english language and after some tests I realized that it can't be used for section titles since the accuracy is too low. I'm considering now a new approach, different from my original idea.
 
 [9th June] Parser module completed. Successful on resources: [List of Works of William Gibson](https://en.wikipedia.org/wiki/List_of_works_of_William_Gibson), [english William Gibson](https://en.wikipedia.org/wiki/William_Gibson) and [italian William Gibson](https://it.wikipedia.org/wiki/William_Gibson)
 Now proceeding with further testing and figuring out how to implement next modules.
