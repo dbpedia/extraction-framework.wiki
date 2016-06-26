@@ -18,4 +18,6 @@ https://docs.google.com/document/d/1fvvAJqafGUlrgf0opJqLFxGY5F7eaQPcjKes41w4-xk/
 
 [9th June] Wrote extractor for direct template wikidata mappings , wrote further unit tests. Merge the branch with the master branch
 
-[15th June] TODO : To write an extractor for that use conditional statements such as #if etc
+[15th June] Wrote an extractor for that use conditional statements such as #if, #ifeq etc
+
+[22nd June] Since the parser was not working well, used regex and sweble parser to improve the performance. 
