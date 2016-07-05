@@ -4,6 +4,10 @@
 _The project focuses on the extraction of relevant but hidden data which lies inside lists in Wikipedia pages. The information is unstructured and thus cannot be easily used to form semantic statements and be integrated in the DBpedia ontology. Hence, the main task consists in creating a tool which can take one or more Wikipedia pages with lists within as an input and then construct appropriate mappings to be inserted in a DBpedia dataset. The extractor must prove to work well on a given domain and to have the ability to be expanded to reach generalization._
 
 ###Last Updates:
+[5th July] Refining and dataset publication. Now it's possible to specify a single writer apart from of all of them, and instructions about how to use the script are provided. 
+Some problems such as encoding struggles have (hopefully) been solved.
+I also had a meeting with my mentors in which we discussed expandibility and quality metrics of datasets. 
+
 [30th June] Focusing more in data creation as my mentor suggested. Thanks to JSONpedia improved performance and some bug fixing, I can now obtain a larger quantity of data, but I must further improve its quality.
 
 [22nd June] I'm analyzing the resulting RDF triples and working on the adjustment and refinement of the current solution. At the moment I parse pages about writers and extract info about their works, associating them with the author and the release year (where available).
