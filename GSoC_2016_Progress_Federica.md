@@ -4,6 +4,8 @@
 _The project focuses on the extraction of relevant but hidden data which lies inside lists in Wikipedia pages. The information is unstructured and thus cannot be easily used to form semantic statements and be integrated in the DBpedia ontology. Hence, the main task consists in creating a tool which can take one or more Wikipedia pages with lists within as an input and then construct appropriate mappings to be inserted in a DBpedia dataset. The extractor must prove to work well on a given domain and to have the ability to be expanded to reach generalization._
 
 ###Last Updates:
+[23rd July] I am currently analyzing a sample of mapped resources to define quality metrics, as my mentors suggested (I can't manually check all resources because they are almost 30'000). The process is slow and tedious since it every page must be checked and confronted with the dataset, but it's helping me to have a better understanding of the mapping problems and to focus on future improvements. 
+
 [12th July] Mapping has become more precise, resulting in cleaner datasets (which can be found in the repository).
 I am extending the program to try to reconcile also the literary genre of the literary works found for the given author (Now it maps the works from the author and the publication year). 
 Moreover, I am heading towards an attempt of generalization so that more languages and more topics can be mapped by adding new simple rules.
