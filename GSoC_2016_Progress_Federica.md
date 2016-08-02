@@ -4,8 +4,10 @@
 _The project focuses on the extraction of relevant but hidden data which lies inside lists in Wikipedia pages. The information is unstructured and thus cannot be easily used to form semantic statements and be integrated in the DBpedia ontology. Hence, the main task consists in creating a tool which can take one or more Wikipedia pages with lists within as an input and then construct appropriate mappings to be inserted in a DBpedia dataset. The extractor must prove to work well on a given domain and to have the ability to be expanded to reach generalization._
 
 ###Last Updates:
+[2nd August] Metrics about extraction are available [here](https://docs.google.com/document/d/1ImHyDZ0eg88Sj0B6F3JAqbaAfjgbqU4RvJSWCMkUrpY) for English pages and [here](https://docs.google.com/document/d/1k0qctwSF4nqNADrBBDDGfuGX6FQSQuLsf2Oq8IOD-Og) for Italian pages about Writers. There is an overall accuracy of 90% for Italian and 79% for English.
+
 [1st August] The new commit includes an improved mapping and the automatic search for Wikipedia page redirects (the DBpedia resources don't always match, so this prevents from losing information).
-The current extraction process returns **14'833** nodes from all the 1117 italian pages about writers, **257'095** nodes from all the 29'581 English pages.
+The current extraction process returns **14'833** subject nodes from all the 1117 italian pages about writers, **257'095** subject nodes from all the 29'581 English pages.
 
 [25th July] Working on an update: mapping process is more precise and includes the exploitation of italic formatting, which is used very often to identify work titles. I will soon publish new datasets and a quality evaluation.
 
