@@ -43,10 +43,10 @@ The first approach is to take a domain with interesting data and build a python 
     {u'content':
          {u'width': [u'"20%" colspan=2'],
           u'@an0': u'Grandi elettori'},
-          u'@type': u'body_cell'},`
-     {u'content':`
-         {u'@an1': u'----',`
-          u'@an0': u'Voti'},`
+          u'@type': u'body_cell'},
+     {u'content':
+         {u'@an1': u'----',
+          u'@an0': u'Voti'},
           u'@type': u'body_cell'},`
 this part is only representing the first header row.
 
