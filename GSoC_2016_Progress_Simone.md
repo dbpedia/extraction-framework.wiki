@@ -32,22 +32,22 @@ The first approach is to take a domain with interesting data and build a python 
 **07/12/2016** - Meeting - As I arrived at the meeting without a rdf dataset, Diamantini urged me to go on with data extraction and to try the approach I used over other wiki pages topic. She helped me finding out express solutions capable of speed my project up. I don't agree with her as I found these solutions a bit useless to hit the target of the project. In the next few days I will try to complete data extraction and the mapping of this data, in order to have a rdf dataset complete.
 
 **07/08/2016** - Despite problems with json table representation, I made out to finally reconstruct headers. See [this page](https://it.wikipedia.org/wiki/Elezioni_presidenziali_negli_Stati_Uniti_d'America_del_1984) to have an idea about which kind of structures I am analyzing. I thought it would be useful to associate different row of headers (if there is more than a row of them), as it could be used afterward to tag data cells and to make easy data mapping. I also started working on data extraction. The algorithm works on the assumption that every cell and his data are wrapped in dictionaries with anonymous tag. Eg. 
-    `{u'content':`
-        `{u'width': [u'"35%" colspan=3'],`
-         `u'@an0': u'----'},`
-         `u'@type': u'head_cell'},`
-    `{u'content':`
-        `{u'width': [u'"10%"'],`
-         `u'@an0': u'Candidati'},`
-      `u'@type': u'body_cell'},`
-     `{u'content':`
-          `{u'width': [u'"20%" colspan=2'],`
-           `u'@an0': u'Grandi elettori'},`
-      `u'@type': u'body_cell'},`
-     `{u'content':`
-          `{u'@an1': u'----',`
-           `u'@an0': u'Voti'},`
-      `u'@type': u'body_cell'},`
+    `{u'content':
+        {u'width': [u'"35%" colspan=3'],
+         u'@an0': u'----'},
+         u'@type': u'head_cell'},
+    {u'content':
+        {u'width': [u'"10%"'],
+         u'@an0': u'Candidati'},
+         u'@type': u'body_cell'},
+    {u'content':
+         {u'width': [u'"20%" colspan=2'],
+          u'@an0': u'Grandi elettori'},
+          u'@type': u'body_cell'},`
+     {u'content':`
+         {u'@an1': u'----',`
+          u'@an0': u'Voti'},`
+          u'@type': u'body_cell'},`
 this part is only representing the first header row.
 
 **07/04/2016** - Meeting - I set out problems encountered with tables wrapped by JSONpedia. In particular it's clear that a lot of wiki tables are full of little errors (due to the user who wrote them) which don't affect directly tables in the wiki pages, but that are transferred with JSONpedia to the json object representing the page. More than that, JSONpedia doesn't support the tables structures, so that headers aren't tagged.
