@@ -11,11 +11,55 @@ The first approach is to take a domain with interesting data and build a python 
 
 ## Project Timeline:
 
+**08/09/2016** - Readme updated
+
+**08/07/2016** - Now table which headers has a 'rowspan' > 1 are correctly parsed.  
+
+**08/05/2016** - Added support to 'Sortable' table. A kind of fancy wiki tables which user can reorder clicking over the headers. Now the algorithm find out the section under which stands the table analyzed. It can be very useful to distinguish one table to another, and to apply different mapping rules, as I found many tables with same headers but different data meaning, depending on the section. Eg [2016 Tourist Trophy standings](https://it.wikipedia.org/wiki/Tourist_Trophy_2016#Risultati)
+
+**08/03/2016** - I've reformat the project folder structure. Now it contains three folders, making it simple to understand where to find sources file, resources lists, datasets and log files.
+
+**08/02/2016** - First functioning version of html parser. It uses [lxml](http://lxml.de/ "lxml homepage") to obtain an 'etree' html object. It finds tables and other html tag nodes using [Xpath](https://en.wikipedia.org/wiki/XPath "Xpath wiki page") query language. I found that very interesting because it works directly with Html structure of a wiki page, which is the same users check out once they write down a new table, instead of a json representation of the wikitext they used, really different from the result those users controlled in their browsers.
+
+**07/20/2016** - As already request by mentors, I changed the module interpreting arguments which now use [ArgParse](https://docs.python.org/2/howto/argparse.html "ArgParse doc"), a std 2.7 Python library.
+
+**07/16/2016** - I realized that is too difficult to be implement correctly the 'json' approach, so I started working on a html parser that would be more usable a flexible than the json one. In fact if I want to work with other domains, I need a more sustainable solution. Please refer to tables at [this page](https://it.wikipedia.org/wiki/Elezioni_amministrative_italiane_del_2016#Riepiloghi) to have an idea of structure complexity I have to face.
+
+**07/15/2016** - Logging : I started used a log to store infos, problems and statistics related to data extraction and all the algorithm.
+
+**07/13/2016** - Mapper.py : new class used to map in rdf statements data extracted with tableParser. I used it with success, making possible to create the first project rdf dataset. 
+
+**07/12/2016** - Meeting - As I arrived at the meeting without a rdf dataset, Diamantini urged me to go on with data extraction and to try the approach I used over other wiki pages topic. She helped me finding out express solutions capable of speed my project up. I don't agree with her as I found these solutions a bit useless to hit the target of the project. In the next few days I will try to complete data extraction and the mapping of this data, in order to have a rdf dataset complete.
+
+**07/08/2016** - Despite problems with json table representation, I made out to finally reconstruct headers. See [this page](https://it.wikipedia.org/wiki/Elezioni_presidenziali_negli_Stati_Uniti_d'America_del_1984) to have an idea about which kind of structures I am analyzing. I thought it would be useful to associate different row of headers (if there is more than a row of them), as it could be used afterward to tag data cells and to make easy data mapping. I also started working on data extraction. The algorithm works on the assumption that every cell and his data are wrapped in dictionaries with anonymous tag. Eg. 
+    `{u'content':`
+        `{u'width': [u'"35%" colspan=3'],`
+         `u'@an0': u'----'},`
+         `u'@type': u'head_cell'},`
+    `{u'content':`
+        `{u'width': [u'"10%"'],`
+         `u'@an0': u'Candidati'},`
+      `u'@type': u'body_cell'},`
+     `{u'content':`
+          `{u'width': [u'"20%" colspan=2'],`
+           `u'@an0': u'Grandi elettori'},`
+      `u'@type': u'body_cell'},`
+     `{u'content':`
+          `{u'@an1': u'----',`
+           `u'@an0': u'Voti'},`
+      `u'@type': u'body_cell'},`
+this part is only representing the first header row.
+
+**07/04/2016** - Meeting - I set out problems encountered with tables wrapped by JSONpedia. In particular it's clear that a lot of wiki tables are full of little errors (due to the user who wrote them) which don't affect directly tables in the wiki pages, but that are transferred with JSONpedia to the json object representing the page. More than that, JSONpedia doesn't support the tables structures, so that headers aren't tagged.
+Potena pointed out the possibility of changing approach using an html parser rather than a json one. He spurred me to accelerate my work as these errors could be a big problem for my project. Diamantini presented me some other possibilities. She said it would be better to go straight on with data extraction, avoiding the part of structure reconstruction, using an brute-force extractor and hard-coded mapping rules. 
+
+**06/27/2016** - Midterm Evaluation - My work has been evaluated good and DBpedia let me continue GSoC but they pointed out a warning about my code style. I hope to upgrade my code skills during next weeks.  
+
 **06/20/2016** - Working on a possible solution to keep trace of table structures based on the assumption that every table has to contain a number of data cells equal to the header cells. Moreover the first (the number depends) rows always represent headers, so I am trying to apply some rules to get over the problem.
 
-**06/17/2016** - Having some problems interpreting the structure of tables. They really depend on how users designed them, so I am trying a general approach to find out which part of the table represents header cells and which one data. I found this help page which is useful to have an idea on different solutions adopted by users in wikipedia chapters. [Help:Table page on Wikipedia](https://en.wikipedia.org/wiki/Help:Table)
+**06/17/2016** - tableParser.py : I started to write down this new class, which has to parse and reconstruct the structure of JSONpedia wrapped tables.  Having some problems interpreting the structure of tables. They really depend on how users wrote them, so I am trying a general approach to find out which part of the table represents header cells and which one data. I found this help page which is useful to have an idea on different solutions adopted by users in wikipedia chapters. [Help:Table page on Wikipedia](https://en.wikipedia.org/wiki/Help:Table)
 
-**06/15/2016** - Meeting - Discussed with mentors progresses obtained and difficulties encountered. Fossati explained to me that more useful to concentrate efforts in dataset creation more than in code style and I agreed. I started working on the structure of tables relating to wiki pages of politic elections (it chapter, by now). Take a look at this page: [1984 USA Presidential Elections, Italian chapter](https://it.wikipedia.org/wiki/Elezioni_presidenziali_negli_Stati_Uniti_d%27America_del_1984)
+**06/15/2016** - Meeting - Discussed with mentors progresses obtained and difficulties encountered. Fossati explained to me that is more useful to concentrate efforts in dataset creation more than in code style and I agreed. I started working on the structure of tables relating to wiki pages of politics and administratives elections (it chapter, by now). Take a look at this page: [1984 USA Presidential Elections, Italian chapter](https://it.wikipedia.org/wiki/Elezioni_presidenziali_negli_Stati_Uniti_d%27America_del_1984)
 
 **06/12/2016** - This week I have worked on the Analyzer module, on the statistics script and on the Selector. The statistics.py script now has a major update: it continues to call JSONpedia service until it gets back a useful response. Even if with this kind of concept time of execution can be really expanded, it is important to have clear results.
 
