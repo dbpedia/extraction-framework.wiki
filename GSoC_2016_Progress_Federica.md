@@ -4,6 +4,9 @@
 _The project focuses on the extraction of relevant but hidden data which lies inside lists in Wikipedia pages. The information is unstructured and thus cannot be easily used to form semantic statements and be integrated in the DBpedia ontology. Hence, the main task consists in creating a tool which can take one or more Wikipedia pages with lists within as an input and then construct appropriate mappings to be inserted in a DBpedia dataset. The extractor must prove to work well on a given domain and to have the ability to be expanded to reach generalization._
 
 ###Last Updates:
+[11th August] Scalability is essential and I am extending the solutions for resources from **Actor** class: the extractor may be expanded by anybody in the future, both for new domains and languages; (hopefully) with very little effort.
+If you ask for a single resource, the program asks the endpoint what kind of resource it is (rdf:type property) and looks for a suitable mapping for each class (e.g. a page  about a person who is both a Writer and an Actor and contains lists of bibliography and filmography). On the other hand, you can ask for a general class and it will collect every resource of the same type and apply the related mapping. 
+
 [7th August] Added a new feature to extract ISBN numbers from bibliography elements (if present). The information extracted from lists in pages about Writers includes: work titles, their author, publication year, ISBN number and literary genre.
 I'm currently doing some research and looking for another suitable domain to perform list extraction.
 
