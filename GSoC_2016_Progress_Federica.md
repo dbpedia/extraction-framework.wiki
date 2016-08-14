@@ -60,7 +60,7 @@ Other good candidates are directors and actors (with their lists of featured mov
 
 [19th May] Discussion with all co-mentors about suitable wiki domains for lists. We decided to further examine filmographies, bibliographies and related contexts such as lists of nominations and awards.
 
-[18th May] Contributing with papalinis in statistics.py from https://github.com/dbpedia/table-extractor to do some domain analysis useful for both table and list extractor. Will be improved shortly.
+[18th May] Contributing with papalinis in _statistics.py_ from [Table Extractor](https://github.com/dbpedia/table-extractor) to do some domain analysis useful for both table and list extractor. Will be improved shortly.
 
 [11th May] I am currently analyzing the occurrencies of lists in various Wikipedia pages and querying SPARQL Endpoints to choose a suitable domain to start with. 
 
