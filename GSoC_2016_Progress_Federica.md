@@ -26,7 +26,7 @@ The current extraction process returns **14'833** list elements from all the 111
 I am extending the program to try to reconcile also the literary genre of the literary works found for the given author (Now it maps the works from the author and the publication year). 
 Moreover, I am heading towards an attempt of generalization so that more languages and more topics can be mapped by adding new simple rules.
 
-[6th July] Major refactoring of statistics.py within Table-Extractor with papalinis.
+[6th July] Major refactoring of statistics.py within [Table Extractor](https://github.com/dbpedia/table-extractor) with papalinis.
 
 [5th July] Refining and dataset publication. Now it's possible to specify a single writer apart from of all of them, and instructions about how to use the script are provided. 
 Some problems such as encoding struggles have (hopefully) been solved.
