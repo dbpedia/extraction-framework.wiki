@@ -4,7 +4,7 @@
 _The project focuses on the extraction of relevant but hidden data which lies inside lists in Wikipedia pages. The information is unstructured and thus cannot be easily used to form semantic statements and be integrated in the DBpedia ontology. Hence, the main task consists in creating a tool which can take one or more Wikipedia pages with lists within as an input and then construct appropriate mappings to be inserted in a DBpedia dataset. The extractor must prove to work well on a given domain and to have the ability to be expanded to reach generalization._
 
 ###Last Updates:
-[17th August] New commit with a dataset about italian Actor pages provided. The related evaluation metrics on a sample can be found  [here](https://docs.google.com/document/d/1XZuLE1uXuzXxc-vDE0kyGO8-ApwvoJDICQ_kVhG34XU/edit?usp=sharing), and has an overall accuracy of 94%.
+[17th August] New commit with a dataset about italian Actor pages provided. The related quality evaluation on a sample can be found  [here](https://docs.google.com/document/d/1XZuLE1uXuzXxc-vDE0kyGO8-ApwvoJDICQ_kVhG34XU/edit?usp=sharing), and has an overall accuracy of 94%.
 
 [16th August] General review of code and documentation. Moreover, the Actor mapping has been greatly improved by adding properties describing how he/she participated in the film (actual actor or director, editor...), and the kind of film (actual movie or cartoon, tv show...).
 
@@ -17,7 +17,7 @@ If you ask for a single resource, the program asks the endpoint what kind of res
 [7th August] Added a new feature to extract ISBN numbers from bibliography elements (if present). The information extracted from lists in pages about Writers includes: work titles, their author, publication year, ISBN number and literary genre.
 I'm currently doing some research and looking for another suitable domain to perform list extraction.
 
-[2nd August] Metrics about extraction are available [here](https://docs.google.com/document/d/1ImHyDZ0eg88Sj0B6F3JAqbaAfjgbqU4RvJSWCMkUrpY) for English pages and [here](https://docs.google.com/document/d/1k0qctwSF4nqNADrBBDDGfuGX6FQSQuLsf2Oq8IOD-Og) for Italian pages about Writers. There is an overall accuracy of 90% for Italian and 79% for English.
+[2nd August] Quality evaluations about extraction are available [here](https://docs.google.com/document/d/1ImHyDZ0eg88Sj0B6F3JAqbaAfjgbqU4RvJSWCMkUrpY) for English pages and [here](https://docs.google.com/document/d/1k0qctwSF4nqNADrBBDDGfuGX6FQSQuLsf2Oq8IOD-Og) for Italian pages about Writers. There is an overall accuracy of 90% for Italian and 79% for English.
 
 [1st August] The new commit includes an improved mapping and the automatic search for Wikipedia page redirects (the DBpedia resources don't always match, so this prevents from losing information).
 The current extraction process returns **14'833** list elements from all the 1117 italian pages about writers, **257'095** list elements from all the 29'581 English pages.
