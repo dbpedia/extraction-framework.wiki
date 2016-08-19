@@ -4,6 +4,8 @@
 _The project focuses on the extraction of relevant but hidden data which lies inside lists in Wikipedia pages. The information is unstructured and thus cannot be easily used to form semantic statements and be integrated in the DBpedia ontology. Hence, the main task consists in creating a tool which can take one or more Wikipedia pages with lists within as an input and then construct appropriate mappings to be inserted in a DBpedia dataset. The extractor must prove to work well on a given domain and to have the ability to be expanded to reach generalization._
 
 ###Last Updates:
+[19th August] Evaluation metrics on a sample of english pages about Actors can be found [here](https://docs.google.com/document/d/1vFf3znk1w_YKWmarSm8IMnLZlPPRDVYXMzMbGZYrT7A/edit?usp=sharing), and has an overall accuracy of 77%.
+
 [17th August] New commit with a dataset about italian Actor pages provided. The related quality evaluation on a sample can be found  [here](https://docs.google.com/document/d/1XZuLE1uXuzXxc-vDE0kyGO8-ApwvoJDICQ_kVhG34XU/edit?usp=sharing), and has an overall accuracy of 94%.
 
 [16th August] General review of code and documentation. Moreover, the Actor mapping has been greatly improved by adding properties describing how he/she participated in the film (actual actor or director, editor...), and the kind of film (actual movie or cartoon, tv show...).
