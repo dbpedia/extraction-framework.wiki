@@ -6,22 +6,27 @@ _The project focuses on the extraction of relevant but hidden data which lies in
 ###Achievements
 The main concept behind List Extractor is about using the information we have about lists in the Wikipedia page in order to select a suitable rule to form RDF statements. This is very important since the list itself, because of its very nature, doesn't carry any metadata about the information that it is expressing. 
 To overcome this obstacle I have decided to exploit the information carried by the list section title and by the type of resource (obtained from querying a DBpedia SPARQL endpoint). This means that knowing the resource type and analyzing the section title I decide for a certain mapping function to be applied to each list element.
-I have explored the domains of Actors and Writers both in english and italian languages, since I found their lists about filmography and bibliography respectively to be interesting and abundant (before I started coding I did some research about the numerosity of lists in various domains, collaborating with a fellow DBpedia GSOCer papalinis for statistics.py, a script useful for both of us contained in [Table Extractor](https://github.com/dbpedia/table-extractor)). 
-The results have been iteratively refined during these months, and I have provided evaluations obtained by manually analyzing a sample of resources and confronting it with their Wikipedia page.
+I have explored the domains of Actors and Writers both in english and italian languages, since I found their lists about filmography and bibliography respectively to be interesting and abundant (before I started coding I did some research about the numerosity of lists in various domains, collaborating with fellow DBpedia GSOCer **papalinis** for statistics.py, a script useful for both of us included in [Table Extractor](https://github.com/dbpedia/table-extractor)). 
+The results have been iteratively refined during these months, and I have provided evaluations obtained by manually analyzing a sample of resources and confronting them with each Wikipedia page, as well as complete datasets that you can find in the repository.
 
-| Topic | # Resources | # Statements | Sample Evaluation | 
+| Topic & Language | # Resources | # Statements | Sample Evaluation | 
 | ------------- | ------------- | ------------- | ------------- |
 | Writers IT | 1'177 | 31'627 | [90%](https://docs.google.com/document/d/1k0qctwSF4nqNADrBBDDGfuGX6FQSQuLsf2Oq8IOD-Og) |
 | Writers EN | 29'581 | 302'180 | [79%](https://docs.google.com/document/d/1ImHyDZ0eg88Sj0B6F3JAqbaAfjgbqU4RvJSWCMkUrpY/)|
 | Actors IT | 1'704 | 313'407 | [94%](https://docs.google.com/document/d/1XZuLE1uXuzXxc-vDE0kyGO8-ApwvoJDICQ_kVhG34XU/)|
 | Actors EN | 6'621 | 110'797 | [77%](https://docs.google.com/document/d/1vFf3znk1w_YKWmarSm8IMnLZlPPRDVYXMzMbGZYrT7A/)|
 
-
 ###Challenges
+The main challenge lies in the _extreme variability_ of lists: unfortunately there isn't a real standard and there are multiple formats used along with different meanings depending on the user who wrote the page. Also, the strong dependability from the topic as well as the natural language used makes it impossibile to find a general rule to extract semantic information without knowing in advance the kind of list and the resource type (at least without using advanced AI techniques, which are beyond the purpose of this project).
+Apart from the heterogeneity, there are several Wikipedia pages with bad or wrong formatting, which is obviously reflected in the impurity of extracted data. I have manually tried to modify some of these pages but clearly it is an isignificant percentage.
 
 ###Future development
+One of my main goals was to provide scalability so that the extractor could be expanded and reach a greater potential. I have (hopefully) achieved that by making the program pick from `mapping_rules.py` the relations between which mapping to use depending on the current resource domain, and from a given mapping, the keywords to be matched in section titles in order to form a statement. Anyone can extend the mapping process with a new language, simply inserting a new key as a language prefix and a list of keywords from that language. A new domain can be added in a similar way, but also requires a new custom mapping function inside `mapper.py`.
+Please refer to the (README)[https://github.com/dbpedia/list-extractor/blob/master/README.md] and to docstrings for a more detailed explanation of how mappings work. 
 
 ###Last Updates (descending chronological order):
+[20-22 August] Code cleaning and documentation refinement :) 
+
 [19th August] Evaluation metrics on a sample of english pages about Actors can be found [here](https://docs.google.com/document/d/1vFf3znk1w_YKWmarSm8IMnLZlPPRDVYXMzMbGZYrT7A/edit?usp=sharing), and has an overall accuracy of 77%.
 
 [17th August] New commit with a dataset about italian Actor pages provided. The related quality evaluation on a sample can be found  [here](https://docs.google.com/document/d/1XZuLE1uXuzXxc-vDE0kyGO8-ApwvoJDICQ_kVhG34XU/edit?usp=sharing), and has an overall accuracy of 94%.
