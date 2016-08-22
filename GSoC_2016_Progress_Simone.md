@@ -102,7 +102,7 @@ I guess it is useful to keep a trace of resources found by the selector and to m
 
 
 | Scope  |Chapter| # of resources | Tables | Resources lost |
-| ------------- | ------------- | :-------------: | :-------------: | :-------------: |
+| ------------- | ------------- | ------------- | ------------- | ------------- |
 | Actors  | EN  | 6621  | 3328  |6|
 | Actors  | IT | 1704  | 85  |96|
 | Writers  | EN | 29581 | 1690  |100|
