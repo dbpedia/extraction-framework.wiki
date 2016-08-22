@@ -22,7 +22,7 @@ Apart from the heterogeneity, there are several Wikipedia pages with bad or wron
 
 ###Future development
 One of my main goals was to provide scalability so that the extractor could be expanded and reach a greater potential. I have (hopefully) achieved that by making the program pick from `mapping_rules.py` the relations between which mapping to use depending on the current resource domain, and from a given mapping, the keywords to be matched in section titles in order to form a statement. Anyone can extend the mapping process with a new language, simply inserting a new key as a language prefix and a list of keywords from that language. A new domain can be added in a similar way, but also requires a new custom mapping function inside `mapper.py`.
-Please refer to the (README)[https://github.com/dbpedia/list-extractor/blob/master/README.md] and to docstrings for a more detailed explanation of how mappings work. 
+Please refer to the [README](https://github.com/dbpedia/list-extractor/blob/master/README.md) and to docstrings for a more detailed explanation of how mappings work. 
 
 ###Last Updates (descending chronological order):
 [20-22 August] Code cleaning and documentation refinement :) 
