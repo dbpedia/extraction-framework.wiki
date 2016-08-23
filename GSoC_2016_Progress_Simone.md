@@ -9,6 +9,53 @@ The first approach is to take a domain with interesting data and build a python 
 * Domenico Potena
 * Emanuele Storti
 
+## Changing point of view:
+I encountered a lot of obstacles with the first approach I had to the problem.
+In GSoC proposal I stated that I would have used JSONpedia web service to retrieve a json representation of selected wiki pages.
+Problems started there. [JSONpedia](http://jsonpedia.org/frontend/index.html) is a wonderful community project (and I want to thanks Michele Mostarda for his efforts trying to make the web service efficient and available.) but it has some difficulties dealing with tables of a wiki page. I have to say that most of the problems do not strictly depend on JSONpedia itself, but on the users who wrote the tables in question. I love the Wikipedia spirit about community efforts and freedom in writing articles, but this create problems when you have to extract data from complex structure like Wiki Tables. In fact users don’t care about wiki text validation, as long as they think the html representation of table is correct. So even if there are errors in wiki text, these are not a problem in wiki webpages, as MediaWiki Parser and browsers generally do a good job interpreting and managing little errors. The problem comes out when JSONpedia instead wraps wiki text so spreads the errors over.
+In the first part of my work (till midTerm evaluation) I tried to manage and resolve problems involve concerning users’ errors, but it cost me too much time, and it didn’t seem to come to an end.
+So, accordingly with my mentors I changed approach to the problem and I start to retrieve html representations (using lxml) of wiki pages instead of json ones. Actually I lost a lot of time dealing with this as I had to build up two parsers, [Html](https://github.com/dbpedia/table-extractor/blob/master/table_extractor/HtmlTableParser.py) and [Json](https://github.com/dbpedia/table-extractor/blob/master/table_extractor/JsonTableParser.py).
+
+#### Problems encountered with JSONpedia:
+* Wiki text errors are spread over json resource’s representation.
+* No tag for rows delimitation so it is difficult to know what a cell is (header | data).
+* No tag for headers, so, as tables have multiple rows of headers, it is hard to know which row is header and which one is data.
+* If a cell is empty in wiki text, it is not written in the json’s representation, so we lose the ability to deal with table’s structure reconstruction as we loose positional informations.
+
+## Proposal goals:
+* Make a stable software capable of analyze a topic for one wiki language. +
+* Extend topics and languages involved. []
+* Try to translate Table Extractor in Scala language in order to make possible the integration with Extraction Framework. -
+
+## Results achieved:
+### Domains mapped:
+* Election related wiki pages for ‘it’ wiki chapter
+
+### Table Extractor Main Features:
+* Possibility to customize topics and corresponding SPARQL where_clause stored in order to **easy extends domains** involved
+You can launch the extraction over a topic, a single resource, a set of resources determined by a SPARQL query.
+* The **lists of resources** involved in your extractions are stored, to help user understand if the scope targeted has been correctly hit.
+* **Log file** containing infos and complete report regarding the analysis resource by resource, table by table, and a final extraction report 
+* **WYSIWYG approach**: As the mapping rules are based on the header text, when you have to create a new mapping rule simply add the text you see as header and you’re sure to select the right cells.
+* Useful **report to increase effectiveness** of software: as the mapping rules are based upon the text of header cells and users change them even for pages related to the same domain, it is good to know which headers of a selected topic haven’t been mapped because they don’t match any of the mapping rules already set. Eg. take a look to [USA_presidential_election_2000](https://it.wikipedia.org/wiki/Elezioni_presidenziali_negli_Stati_Uniti_d'America_del_2000) and to [USA_presidential_election_2004](https://it.wikipedia.org/wiki/Elezioni_presidenziali_negli_Stati_Uniti_d'America_del_2004). As you can see the tables under section ‘Risultati’ have same structure and data cells type but with little light differences in headers’ text. 2000_page:Presidente 2004_page:Presidente (Stato) .So a mapping based upon header’s text would differentiate these cases. If you don’t know all the possible cases, it is impossible to map efficiently a domain. Log file helps you resolving this problem as you can find, just before the final report, a section in which the headers ,the Extractor hasn’t be able to map due to a lack of adequate mapping rules, are reported along with values examples and the resource you can find the problem.
+Eg.
+ * INFO 08/23 03:27:44 AM - Header:  -**Stato**- , : Value example **['Virginia', 'Virginia']**, Resource: [**Elezioni_presidenziali_negli_Stati_Uniti_d'America_del_1789**](https://it.wikipedia.org/wiki/Elezioni_presidenziali_negli_Stati_Uniti_d'America_del_1789)
+ * INFO 08/23 03:27:44 AM - Header:  -**Stato di origine**- , : Value example **['Illinois', 'Illinois']**, Resource: [**Elezioni_presidenziali_negli_Stati_Uniti_d'America_del_2008**](https://it.wikipedia.org/wiki/Elezioni_presidenziali_negli_Stati_Uniti_d'America_del_2008)
+ * INFO 08/23 03:27:44 AM - Header:  -**Stati vinti**- , : Value example **['Washington_DC', '28 + Washington DC']**, Resource: [**Elezioni_presidenziali_negli_Stati_Uniti_d'America_del_2008**](https://it.wikipedia.org/wiki/Elezioni_presidenziali_negli_Stati_Uniti_d'America_del_2008)
+ * INFO 08/23 03:27:44 AM - Header:  -**Metodo di selezione dei grandi elettori**- , : Value example [**"Gli elettori furono investiti dall'assemblea legislativa dello Stato."]**, Resource: [**Elezioni_presidenziali_negli_Stati_Uniti_d'America_del_1789**](https://it.wikipedia.org/wiki/Elezioni_presidenziali_negli_Stati_Uniti_d'America_del_1789)
+
+## Tables or 'It takes all sorts, to make the World':
+Main problem dealing with table is the users who write them. As everyone has the ability to add tables to a wiki page, tables in wiki pages are as heterogeneous as the imagination of those who created it.
+Even between same topic pages, tables are differently structured or with data of different meaning.
+This is not only due to the users: they are writing wiki text in order to add a table in a wiki page. So even if there are logical or structural errors (headers written as data cells, cells used as [vertical divider line](https://it.wikipedia.org/wiki/Giochi_olimpici#Edizioni_e_sedi_dei_Giochi_olimpici_dell'era_moderna)) as long as users see a fancy and graphically pleasing table in their browser, they will continue to be happy and not concerned to this little (fatal for us) 'errors'.
+
+## Future Developments:
+As soon as the final evaluation of my project is completed, I would like to:
+* Improve mapping class and methods so that a user of Table Extractor can write his own mapping rules despite touching code. I guess a structure containing the actual mapping rules would be great to Table Extractor's expandability. You can find a possible solution's sketch [here](https://github.com/dbpedia/table-extractor/blob/master/table_extractor/mapping_rules.py).
+* Expand scopes analyzed as being honest I had problems finding time to expand domains analyzed
+* Test solution over a lot of different tables type as it has problems with very complex tables like [this one](https://it.wikipedia.org/wiki/Giochi_olimpici#Edizioni_e_sedi_dei_Giochi_olimpici_dell.27era_moderna) (hard to notice,but there is an header cell with a 'rowspan' = 17 in order to have a fancy divider line)
+* Have the possibility to increase concepts in the dbpedia's ontology | properties set, as a lot of data inside tables refer to concepts not already described there.
+
 ## Project Timeline:
 
 **08/23/2016** Last day of GSoC. Final little software and mapping fixes, added other log and data set examples. Improved DocStrings for every doc file. Readme updated. Added requirements file.
