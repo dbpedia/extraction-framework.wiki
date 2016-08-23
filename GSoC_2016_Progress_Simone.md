@@ -11,11 +11,36 @@ The first approach is to take a domain with interesting data and build a python 
 
 ## Project Timeline:
 
-**08/09/2016** - Readme updated
+**08/23/2016** Last day of GSoC. Final little software and mapping fixes, added other log and data set examples. Improved DocStrings for every doc file. Readme updated. Added requirements file.
+
+**08/21/2016** New mapping feature: once data are extracted, before automatically map them as a dbpedia resources, the Table Extractor ask directly to dbpedia if it is or not a resource. Then only actually existing resources are added to the graph as "http://dbpedia.org/resource/ResourceName". The others are added as simple Literal string 
+
+**08/19/2016** New feature: once the extraction is finished, headers with ’no mapping rule found’ condition (refer to software features) will be reported in the Log. This means that you now can find easily if some headers are not mapped due to the lack a corresponding mapping rule. So it is simpler to increase effectiveness on a domain. 
+
+**08/17/2016** Log improvement, now after the last resource has been analyzed a little final REPORT is printed. This report has a lot of statistics regarding general extraction values.
+Here an example of final report for 'elections'-'it':
+* Total # of resources collected for this topic: 52
+* Total # of resources analyzed: 52
+* Total # tables found : 53
+* Total # tables analyzed : 53
+* Total # of rows extracted: 295
+* Total # of data cells extracted : 1723
+* Total # of exceptions extracting data : 1
+* Total # of 'header not resolved' errors : 0
+* Total # of 'no headers' errors : 1
+* Total # of mapping errors : 0
+* Total # of 'no mapping rule' errors : 33
+* Total # cells mapped : 1443
+* Total # of triples serialized : 1730
+
+**08/11/2016** - Now HtmlTableParser can find sections under which resides the table that is under analysis. Eg. In [2004_USA_presidential_election](https://it.wikipedia.org/wiki/Elezioni_presidenziali_negli_Stati_Uniti_d'America_del_2004) the table resides under section "Risultati". 
+You can find some Extraction examples [here](https://github.com/dbpedia/table-extractor/tree/master/Extractions).
+
+**08/09/2016** - Readme updated with script usage, options, folder structure and classes explanation.
 
 **08/07/2016** - Now table which headers has a 'rowspan' > 1 are correctly parsed.  
 
-**08/05/2016** - Added support to 'Sortable' table. A kind of fancy wiki tables which user can reorder clicking over the headers. Now the algorithm find out the section under which stands the table analyzed. It can be very useful to distinguish one table to another, and to apply different mapping rules, as I found many tables with same headers but different data meaning, depending on the section. Eg [2016 Tourist Trophy standings](https://it.wikipedia.org/wiki/Tourist_Trophy_2016#Risultati)
+**08/05/2016** - Added support to 'Sortable' table. A kind of fancy wiki tables which user can reorder clicking over the headers. Now the algorithm find out the section under which stands the table analyzed. It can be very useful to distinguish one table to another, and to apply different mapping rules, as I found many tables with same headers but different data meaning, depending on the section. Eg. [2016 Tourist Trophy standings](https://it.wikipedia.org/wiki/Tourist_Trophy_2016#Risultati)
 
 **08/03/2016** - I've reformat the project folder structure. Now it contains three folders, making it simple to understand where to find sources file, resources lists, datasets and log files.
 
