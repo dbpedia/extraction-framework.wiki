@@ -28,8 +28,69 @@ So, accordingly with my mentors I changed approach to the problem and I start to
 * Try to translate Table Extractor in Scala language in order to make possible the integration with Extraction Framework. -
 
 ## Results achieved:
-### Domains mapped:
-* Election related wiki pages for ‘it’ wiki chapter
+
+### USA Election related wiki pages for ‘it’ wiki chapter
+#### Example of RDF data set:
+Reification of row concept:
+`<http://it.dbpedia.org/resource/Elezioni_presidenziali_negli_Stati_Uniti_d'America_del_1912> <http://dbpedia.org/ontology/Election> <http://it.dbpedia.org/resource/Elezioni_presidenziali_negli_Stati_Uniti_d'America_del_1912__1> .`
+
+Data regarding that row:
+`<http://it.dbpedia.org/resource/Elezioni_presidenziali_negli_Stati_Uniti_d'America_del_1912__1> <http://dbpedia.org/ontology/PoliticalParty> <http://it.dbpedia.org/resource/Partito_Democratico_(Stati_Uniti_d'America)> ;
+    <http://dbpedia.org/ontology/President> <http://it.dbpedia.org/resource/Thomas_Woodrow_Wilson> ;
+    <http://dbpedia.org/ontology/VicePresident> "Thomas Riley Marshal"^^xsd:string ;
+    <http://dbpedia.org/ontology/popularVote> "6296184"^^xsd:positiveInteger ;
+    <http://dbpedia.org/property/electoralVote> "435"^^xsd:positiveInteger .`
+
+#### Statistics:
+* # of wiki pages: 52
+* # tables: 53
+* # of rows extracted: 295
+* # of data cells extracted : 1723
+* # of exceptions extracting data : 1 /53
+* # of 'header not resolved' errors : 0
+* # of 'no headers' errors : 1 /53
+* # of mapping errors : 0
+* # of 'no mapping rule' errors : 33/1723 = 1,9 % (cells lost due to a lack of mapping rules)
+* # of headers with no adequate mapping rule: 5 
+* # cells mapped : 1443/1723 = 83,7 % (cells correctly extracted and mapped)
+* # of triples serialized : 1730
+
+
+### Election related wiki pages for ‘it’ wiki chapter
+#### Example of RDF data set:
+Reification for row concept same as USA elections:
+`<http://it.dbpedia.org/resource/Elezioni_politiche_italiane_del_2006> <http://dbpedia.org/ontology/Election> <http://it.dbpedia.org/resource/Elezioni_politiche_italiane_del_2006__1>,`
+
+Data regarding that row:
+`http://it.dbpedia.org/resource/Elezioni_politiche_italiane_del_2006__1> <http://dbpedia.org/ontology/PoliticalParty> <http://it.dbpedia.org/resource/L'Unione>;
+<http://dbpedia.org/ontology/President> <http://it.dbpedia.org/resource/Carlo_Perrin>;
+<http://dbpedia.org/ontology/popularVote> "198"^^xsd:positiveInteger;
+<http://dbpedia.org/property/pvPct "34.54"^^xsd:float`
+
+#### Statistics and metrics:
+* # of wiki pages: 137
+* # tables: 347
+* # of rows extracted: 5572
+* # of data cells extracted : 24017
+* # of exceptions extracting data : 28/347
+* # of 'header not resolved' errors : 65
+* # of 'no headers' errors : 0
+* # of mapping errors : 0
+* # of 'no mapping rule' errors : 10236/24017 = 42,6 % (cells lost due to a lack of mapping rules)
+* # of headers with no adequate mapping rule: 100
+* # cells mapped : 10338/24017 = 43,0 % (cells correctly extracted and mapped)
+* # of triples serialized : 10544
+
+Note: General election's pages are subject to a condition widespread to a lot of topic pages. In fact in some elections pages, such as [2013_Administrative_Italian_Elections](https://it.wikipedia.org/wiki/Elezioni_amministrative_italiane_del_2013) there are a bunch of tables regarding different electoral result but with same headers. Other topics are affected by this condition, see [2015_Edition_of_TT](https://it.wikipedia.org/wiki/Tourist_Trophy_2015), which cause a problem of 'same row' in the extracted dataset. So for every page, every row would be extracted. Data cells for each row would be associated to row number X, where X is the position of that cell's row in their respective tables. As far as extractor isn't able to analyze more than 1 table at a time, it doesn't know what happened with the last table, and some names used for row reifications are repeated. This involves that more than one cell of the same type is associated with the same row. Eg. [2013_Italian_Presidential_Election](https://it.wikipedia.org/wiki/Elezione_del_Presidente_della_Repubblica_Italiana_del_2013) which has a lot of different tables with same headers.
+`<http://it.dbpedia.org/resource/Elezione_del_Presidente_della_Repubblica_Italiana_del_2013__1> <http://dbpedia.org/ontology/popularVote> "10"^^xsd:positiveInteger,
+        "210"^^xsd:positiveInteger,
+        "230"^^xsd:positiveInteger,
+        "250"^^xsd:positiveInteger,
+        "395"^^xsd:positiveInteger,
+        "521"^^xsd:positiveInteger,
+        "738"^^xsd:positiveInteger ;
+    <http://dbpedia.org/property/pvPct> "1.0"^^xsd:float .`
+ I contacted my mentors about this but up to now none of them discussed this with me.
 
 ### Table Extractor Main Features:
 * Possibility to customize topics and corresponding SPARQL where_clause stored in order to **easy extends domains** involved
@@ -175,6 +236,9 @@ I guess it is useful to keep a trace of resources found by the selector and to m
 
 | Scope  |Chapter| # of resources | Tables | Resources lost |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
+| Elections  | EN  | 1000  | 5191  |0|
+| Elections  | IT  | 137  | 347  |0|
+| USA Elections | IT  | 52  | 53  |0|
 | Actors  | EN  | 6621  | 3328  |6|
 | Actors  | IT | 1704  | 85  |96|
 | Writers  | EN | 29581 | 1690  |100|
