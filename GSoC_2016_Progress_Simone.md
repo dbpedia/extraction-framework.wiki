@@ -113,8 +113,8 @@ This is not only due to the users: they are writing wiki text in order to add a 
 ## Future Developments:
 As soon as the final evaluation of my project is completed, I would like to:
 * Improve mapping class and methods so that a user of Table Extractor can write his own mapping rules despite touching code. I guess a structure containing the actual mapping rules would be great to Table Extractor's expandability. You can find a possible solution's sketch [here](https://github.com/dbpedia/table-extractor/blob/master/table_extractor/mapping_rules.py).
-* Expand scopes analyzed as being honest I had problems finding time to expand domains analyzed
-* Test solution over a lot of different tables type as it has problems with very complex tables like [this one](https://it.wikipedia.org/wiki/Giochi_olimpici#Edizioni_e_sedi_dei_Giochi_olimpici_dell.27era_moderna) (hard to notice,but there is an header cell with a 'rowspan' = 17 in order to have a fancy divider line)
+* Expand scopes analyzed as being honest I had problems finding time to expand domains of interest
+* Test solution over a lot of different tables type as it has problems with very complex tables like [this one](https://it.wikipedia.org/wiki/Giochi_olimpici#Edizioni_e_sedi_dei_Giochi_olimpici_dell.27era_moderna) (hard to notice,but there is an header cell with a 'rowspan' = 17 in order to have a fancy divider line which cause problems to data extraction)
 * Have the possibility to increase concepts in the dbpedia's ontology | properties set, as a lot of data inside tables refer to concepts not already described there.
 
 ## Project Timeline:
