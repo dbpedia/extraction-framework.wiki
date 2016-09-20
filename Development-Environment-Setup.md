@@ -3,7 +3,9 @@ Before you can start developing you need to take care of some prerequisites:
 * **DBpedia Extraction Framework** Get the most recent revision from the [Github repository](https://github.com/dbpedia/extraction-framework).
 
      `$ git clone git://github.com/dbpedia/extraction-framework.git`
-* **Java Development Kit** The DBpedia extraction framework uses Java. Get the most recent JDK from [http://java.sun.com/](http://java.sun.com/). DBpedia requires at least Java 7 (v1.7.0). To compile and run it with an earlier version, delete or blank the following two files. 
+* **Java Development Kit** The DBpedia extraction framework uses Java. Get the most recent JDK from [http://java.sun.com/](http://java.sun.com/). DBpedia requires at least Java 7 (v1.7.0). To compile and run it with an earlier version, delete or blank the following two files.(The launchers purge-download and purge-extract in thedump module won't work, but they are not vitally necessary.)  
+`core/src/main/scala/org/dbpedia/extraction/util/RichPath.scala`
+`dump/src/main/scala/org/dbpedia/extraction/dump/clean/Clean.scala`
 
 * **Maven** is used for project management and build automation. Get it from: [http://maven.apache.org/](http://maven.apache.org/). Please download Maven 3.
 
