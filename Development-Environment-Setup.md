@@ -11,7 +11,7 @@ Before you can start developing you need to take care of some prerequisites:
 
 * **Maven** is used for project management and build automation. Get it from: [http://maven.apache.org/](http://maven.apache.org/). Please download Maven 3.
 
-This is enough to compile and run the DBpedia extraction framework. The required input files, the wikimedia dumps, will be downloaded by extractor code if configured to do so (see below).
+This is enough to compile and run the DBpedia extraction framework. The required input files, the wikimedia dumps, will be downloaded by extractor code if configured to do so (see [here](https://github.com/dbpedia/extraction-framework/wiki/Extraction-Instructions)).
 
 If you'd like to use a IDE for coding there are a number of options:
 
