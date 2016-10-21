@@ -1,4 +1,4 @@
-## Requirements
+# ## ### ## Requirements
  * Java 7
  * Maven3
 
@@ -16,6 +16,11 @@ In the root directory run the following commands
     $ ../run extraction extraction-config-file # Extracts triples from the downloaded dumps
 
 For _download-config-file_ & _extract-config-file_ you can either re-use existing files from the repository or adapt them to your needs.
+
+Note: If you are working on proxy, before running the above commands, follow these steps:
+  1. Go to ..\Maven\apache-maven-3.0.4-bin\apache-maven-3.0.4\conf (i.e. folder in which maven is installed)
+  2. Copy settings.xml and paste it in .m2 folder, which is in home directory in ubuntu.
+  3. Add the proxy settings and authentication(if required).
 
 Before running the existing config files, open the config file with a editor and modify according to your environment. Make sure you **have the `base-dir` and `languages` options aligned** between the download and extraction configuration files
 
