@@ -56,8 +56,8 @@ This is enough to compile and run the DBpedia extraction framework. The required
 If you'd like to use an IDE for coding, there are a number of options:
 
 * [IntelliJ IDEA](http://www.jetbrains.com/idea/ "Outgoing link (in new window)") Currently the most stable IDE for developing with Scala. To get the most recent Scala Plugin get the current [early access version](http://confluence.jetbrains.net/display/IDEADEV/EAP "Outgoing link (in new window)")
-and install the Scala plugin from the official repository. Please follow the DBpedia &amp; IntelliJ Quick Start Guide
-* [Eclipse](http://www.eclipse.org "Outgoing link (in new window)"): Please follow the [DBpedia &amp; Eclipse Quick Start Guide](Documentation.md/Eclipse?v=ajl "Documentation / Eclipse").
+and install the Scala plugin from the official repository. Please follow the [[DBpedia &amp; IntelliJ Quick Start Guide|Setting up IntelliJ IDEA]]
+* [Eclipse](http://www.eclipse.org "Outgoing link (in new window)"): Please follow the [[DBpedia &amp; Eclipse Quick Start Guide|Setting up eclipse]]
 * [Netbeans](http://netbeans.org "Outgoing link (in new window)") also offers a Scala plugin.
 <a name="h25-3"></a>
 
