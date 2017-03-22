@@ -1,4 +1,4 @@
-#The DBpedia Information Extraction Framework
+# The DBpedia Information Extraction Framework
 
 The DBpedia community uses a flexible and extensible framework to extract different kinds of structured information from Wikipedia. The DBpedia extraction framework is written using Scala 2.8. The framework is available from the DBpedia [Mercurial](http://dbpedia.hg.sourceforge.net:8000/hgroot/dbpedia/extraction_framework) (GNU GPL License). See also the [change log](ChangeLog) for recent developments.
 This page is the entry point to the developer documentation of the DBpedia framework. For historic reasons, the documentation of the old, superseded PHP-based DBpedia extraction framework is still available [here](http://wiki.dbpedia.org/PHPframework).
@@ -46,13 +46,15 @@ You can find the complete scaladoc [here](http://www4.wiwiss.fu-berlin.de/dbpedi
   More recent configuration options can be found here: https://github.com/dbpedia/extraction-framework/wiki/Extraction-Instructions.
   When the above link is 100% complete we will remove this section.
 
-The framework is under a lot of refactoring and the following sections are not 100% correct. For now you should use the 'dump' branch for bump-based extraction.
-  $git clone git://github.com/dbpedia/extraction-framework.git
-  $cd extraction-framework
-  $mvn clean install
-  $cd dump
-  $../run download config=download.properties.file
-  $../run extraction extraction.properties.file
+The framework is under a lot of refactoring and the following sections are not 100% correct. For now you should use the 'dump' branch for dump-based extraction.
+
+    $ git clone git://github.com/dbpedia/extraction-framework.git
+    $ cd extraction-framework
+    $ mvn clean install
+    $ cd dump
+    $ ../run download config=download.properties.file
+    $ ../run extraction extraction.properties.file
+
 The extraction and download property files contain many documentation comments and can be easily adapted to your needs
 
 ### Configuration 
