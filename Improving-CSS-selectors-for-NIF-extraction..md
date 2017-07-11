@@ -18,3 +18,7 @@ The different categories are defined as follows:
 * **"nif-remove-elements":** Specify elements which should be removed from the extraction. Use this list to point out any element which produces unwanted artifacts in the extracted text. Example: ".noprint" - removes any occurrence of elements with the 'noprint' class or "div[role='img']" to remove any div with the attribute 'role=img'.
 * **"nif-replace-elements":** Similar to remove-elements, this map replaces a given target with something else (separated by '->'). The generic constant $c is used to denote the (textual) content of the original target element. Example: "ul > li:not(:last-child) -> \\n* $c" - Capture the content of any li element (if its not the last in a given list) and insert a new line character with an asterisk before (markdown style).
 * **"nif-note-elements":** Similar to replace-elements, this map replaces any element which is tagged as a note (often indented with as smaller font) and replaces it with something else. Example: "div.hatnote -> ($c)" - places the note inside brackets.
+
+Please update or add languages (using the same object structure) in this [document](https://github.com/dbpedia/extraction-framework/blob/master/core/src/main/resources/nifextractionconfig.json). Push directly to master or provide a pull request, or point out possible changes on the issue track. We will review all updates before starting the extraction.
+
+Thank you for contributing to this effort.
