@@ -1,4 +1,4 @@
-The newest regular addition to the dataset family of DBpedia record the whole wiki text, its basic structure (sections, titles, paragraphs, etc.) and the included text links. As a by-product the abstracts are extracted as well, along with other useful date (i.e. all included tables in its raw HTML format and equations in MathML).
+The newest addition to the dataset family of DBpedia records the whole wiki text, its basic structure (sections, titles, paragraphs, etc.) and the included text links. As a by-product the abstracts are extracted as well, along with other useful date (i.e. all included tables in its raw HTML format and equations in MathML).
 
 For the content of the different NIF datasets please refer to this page: http://wiki.dbpedia.org/downloads-2016-10#p10608-2.
 
