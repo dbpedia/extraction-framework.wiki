@@ -1,3 +1,7 @@
+## DEPRECATED! ##
+## TODO: REPLACE ##
+
+
 ## Software Requirements
 * MySQL
 * PHP with xml and apc,
