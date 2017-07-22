@@ -1,4 +1,4 @@
-# ## ### ## Requirements
+# Requirements
  * Java 7
  * Maven3
 
