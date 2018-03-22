@@ -2,7 +2,7 @@ According to https://github.com/dbpedia/extraction-framework/pull/35/#issuecomme
 
 ![](https://camo.githubusercontent.com/c274b58393dc2aafc799f023d84de5d670d232e3/68747470733a2f2f662e636c6f75642e6769746875622e636f6d2f6173736574732f3630373436382f3336333238362f31663864613632632d613166662d313165322d393963332d6262353133366163636330372e706e67)
 
-I order to create a new Extractor you need to extend the `Extractor[T]` trait and in particular:
+In order to create a new Extractor you need to extend the `Extractor[T]` trait and in particular:
 
 * `WikiPageExtractor` when you want to use only the page metadata. e.g. `RedirectExtractor`, `LabelExtractor', ... 
 * `PageNodeExtractor` when you want to work with the Wikitext AST (most common case)
