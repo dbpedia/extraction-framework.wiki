@@ -113,7 +113,7 @@ More recent configuration options can be found here: [https://github.com/dbpedia
 When the above link is 100% complete, we will remove this section.
 <a name="p27582-13"></a>
 
-The framework is undergoing a lot of refactoring, and the following sections are not 100% correct. For now, you should use the 'dump' branch for bump-based extraction.
+**The framework is undergoing a lot of refactoring, and the following sections are not 100% correct. For now, you should use the 'dump' branch for bump-based extraction.**
 
     $ git clone git://github.com/dbpedia/extraction-framework.git
     $ cd extraction-framework
