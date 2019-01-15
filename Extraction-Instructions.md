@@ -12,8 +12,8 @@ In the root directory run the following commands
 
     $ mvn clean install # Compiles the code
     $ cd dump
-    $ ../run download config=download-config-file # Downloads the wikipedia dumps
-    $ ../run extraction extraction-config-file # Extracts triples from the downloaded dumps
+    $ ../run download <download-config-file> # Downloads the Wikipedia dumps according to your specified download-config-file 
+    $ ../run extraction <extraction-config-file> # Extracts triples from the downloaded dumps according to your specified extraction-config-file 
 
 For _download-config-file_ & _extract-config-file_ you can either re-use existing files from the repository or adapt them to your needs.
 
@@ -25,8 +25,10 @@ For fine-grained serialization options you can [read this page](Serialization-fo
 
 Note that `run` is a linux script, for windows you should replace the last two steps with:
 
-    $mvn scala:run "-Dlauncher=download"   "-DaddArgs=config=download-config-file" 
-    $mvn scala:run "-Dlauncher=extraction" "-DaddArgs=extraction-config-file" 
+    $mvn scala:run "-Dlauncher=download"   "-DaddArgs=<config=download-config-file>" 
+    $mvn scala:run "-Dlauncher=extraction" "-DaddArgs=<extraction-config-file>" 
+
+Note: the name of the config files denoted in angle brackets above have to be replaced by a specific .properties filename without angle brackets
 
 ### Abstract Extraction
 
