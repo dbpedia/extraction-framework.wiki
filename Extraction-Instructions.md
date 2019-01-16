@@ -23,10 +23,10 @@ For fine-grained serialization options you can [read this page](Serialization-fo
 
 ### Windows instructions
 
-Note that `run` is a linux script, for windows you should replace the last two steps with:
+Note that `run` is a linux bash script, for windows you should replace the last two steps from ABOVE with:
 
-    $mvn scala:run "-Dlauncher=download"   "-DaddArgs=<config=download-config-file>" 
-    $mvn scala:run "-Dlauncher=extraction" "-DaddArgs=<extraction-config-file>" 
+    mvn scala:run "-Dlauncher=download"   "-DaddArgs=<config=download-config-file>" 
+    mvn scala:run "-Dlauncher=extraction" "-DaddArgs=<extraction-config-file>" 
 
 Note: the name of the config files denoted in angle brackets above have to be replaced by a specific .properties filename without angle brackets
 
