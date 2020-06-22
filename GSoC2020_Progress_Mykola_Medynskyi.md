@@ -30,7 +30,7 @@ I have reimplemented Lexeme Extractor with new structure. I added sense's extrac
   <http://lex.dbpedia.org/wikidata/L222072-F1> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/L222072-F1> .
   <http://lex.dbpedia.org/resource/sæde_på_en_cykel> <http://lex.dbpedia.org/property/lexicalSense> <http://www.wikidata.org/entity/L222072-S1> .
   <http://lex.dbpedia.org/resource/sæde_på_en_cykel> <http://lex.dbpedia.org/property/P5137> <http://www.wikidata.org/entity/Q1076532> .
-  <http://lex.dbpedia.org/resource/sæde_på_en_cykel> <http://lex.dbpedia.org/property/P18> <https://commons.wikimedia.org/wiki/File:Bicycle_saddle.jpg> .
+  <http://lex.dbpedia.org/resource/sæde_på_en_cykel> <http://lex.dbpedia.org/property/P18> <http://commons.wikimedia.org/wiki/File:Bicycle_saddle.jpg> .
 ```
 I have also fixed problem with extracting strings that have whitespaces by replacing them on "_"
 
@@ -38,4 +38,4 @@ In addition, I added transformation of wikimedia commons’ files on urls, becau
 For example we have Lexeme: L222074. It has sense which statement contains wikimedia commons’ file :
 `"Hufeisen mit Aufzuegen DSC 3900.jpg"`
 and this file will be represented as url:
-`<https://commons.wikimedia.org/wiki/File:Hufeisen_mit_Aufzuegen_DSC_3900.jpg> .`
+`<http://commons.wikimedia.org/wiki/File:Hufeisen_mit_Aufzuegen_DSC_3900.jpg> .`
