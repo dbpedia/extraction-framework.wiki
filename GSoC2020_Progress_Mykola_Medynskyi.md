@@ -33,3 +33,9 @@ I have reimplemented Lexeme Extractor with new structure. I added sense's extrac
   <http://lex.dbpedia.org/resource/sæde_på_en_cykel> <http://lex.dbpedia.org/property/P18> <https://commons.wikimedia.org/wiki/File:Bicycle_saddle.jpg> .
 ```
 I have also fixed problem with extracting strings that have whitespaces by replacing them on "_"
+
+In addition, I added transformation of wikimedia commons’ files on urls, because they were represented as strings and I considered that it would be better if they were represented as urls.
+For example we have Lexeme: L222074. It has sense which statement contains wikimedia commons’ file :
+`"Hufeisen mit Aufzuegen DSC 3900.jpg"`
+and this file will be represented as url:
+`<https://commons.wikimedia.org/wiki/File:Hufeisen_mit_Aufzuegen_DSC_3900.jpg> .`
