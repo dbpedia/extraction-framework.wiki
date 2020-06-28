@@ -12,10 +12,10 @@ DBpedia is a crowd-sourced community effort to extract structured content from t
 ## Progress
 
 ### Bonding period
-On bonding period I tried to rewrite Wikidata extractors using the last version of Wikidata Toolkit library and made pull request with those changes [https://github.com/dbpedia/extraction-framework/pull/628](https://github.com/dbpedia/extraction-framework/pull/628) . I also added some configurations for Wikidata Lexeme extractor that will be developed during Coding Period
+On bonding period I rewrote Wikidata extractors using the last version of Wikidata Toolkit library and made pull request with those changes [https://github.com/dbpedia/extraction-framework/pull/628](https://github.com/dbpedia/extraction-framework/pull/628) . I also added some configurations for Wikidata Lexeme Extractor that will be developed during Coding Period
 
 ### Week 1 (June 1 - June 8)
-I found and fixed a mistake in my update of Reference Extractor. The problem was that Wikidata Reference Extractor extracted only statements from Items' pages, ignoring Properties' statements after my update. But I have fixed it by splitting extraction function on two methods and checking by namespace from what type of Wikidata page statements have to be extracted. And I also added some more pages to wikidata minidump.
+When I was testing my update of Wikidata Extractors I noticed that I had made a mistake in rewriting of Wikidata Reference Extractor. The problem was that Wikidata Reference Extractor had to extract data from Wikidata Items and Properties but after my update it only extracted data from Items. And on this week I fixed this problem by splitting extraction process on two methods.  In `extract` method I check the type of page and if this page is Item I deserialise the page as Item document and execute method `extractStatements` which extracts data from statements. The same is implemented for Properties entities. And I also added some more pages to wikidata minidump.
 
 ### Week 2 (June 8 - June 15)
 I have implemented first version of Lexeme Extractor that extracts data from lemmas and forms.
@@ -39,3 +39,6 @@ For example we have Lexeme: L222074. It has sense which statement contains wikim
 `"Hufeisen mit Aufzuegen DSC 3900.jpg"`
 and this file will be represented as url:
 `<http://commons.wikimedia.org/wiki/File:Hufeisen_mit_Aufzuegen_DSC_3900.jpg> .`
+
+### Week 4 (June 21 - June 28)
+
