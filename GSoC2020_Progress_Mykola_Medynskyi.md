@@ -41,4 +41,12 @@ and this file will be represented as url:
 `<http://commons.wikimedia.org/wiki/File:Hufeisen_mit_Aufzuegen_DSC_3900.jpg> .`
 
 ### Week 4 (June 21 - June 28)
+On this week I have resolved problem with extraction of statements from Wikidata Lexemes. Some statements can contain files from Wikimedia Commons and there is a problem how to distinguish ordinary string values (for example transcriptions) from those files. So I have created list that contains file types in Wikimedia Commons: 
+```
+private val listOfWikiCommonsFileTypes = Set(".*\\.jpg\\b".r, ".*\\.svg\\b".r,".png\\b".r, ".*\\.gif\\b".r,
+    ".*\\.webp\\b".r,".*\\.tiff\\b".r, ".xcf\\b".r, ".*\\.oga\\b".r, ".*\\.wav\\b".r, ".*\\.ogg\\b".r,".*\\.ogx\\b".r,
+    ".*\\.ogv\\b".r, ".*\\.mp3\\b".r,".*\\.opus\\b".r, ".flac\\b".r, ".webm\\b".r, ".*\\.pdf\\b".r,
+    ".*\\.mid\\b".r,".*\\.djvu\\b".r, ".*\\.map\\b".r, ".*\\.tab\\b".r, ".*\\.stl\\b".r)
+```
+In new implementation it travers over all regexes from list and if there is a match with any regex and a string value from statement it creates a url with this file. For example we have string `Books_HD_(8314929977).jpg` and as you can see it has an extension `.jpg`, so it will have a match with regex `".*\\.jpg\\b".r` and given string will be transformed by adding `http://commons.wikimedia.org/wiki/File:` before it. As result we will have `http://commons.wikimedia.org/wiki/File:Books_HD_(8314929977).jpg`.
 
