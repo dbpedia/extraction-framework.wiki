@@ -49,4 +49,15 @@ private val listOfWikiCommonsFileTypes = Set(".*\\.jpg\\b".r, ".*\\.svg\\b".r,".
     ".*\\.mid\\b".r,".*\\.djvu\\b".r, ".*\\.map\\b".r, ".*\\.tab\\b".r, ".*\\.stl\\b".r)
 ```
 In new implementation it travers over all regexes from list and if there is a match with any regex and a string value from statement it creates a url with this file. For example we have string `Books_HD_(8314929977).jpg` and as you can see it has an extension `.jpg`, so it will have a match with regex `".*\\.jpg\\b".r` and given string will be transformed by adding `http://commons.wikimedia.org/wiki/File:` before it. As result we will have `http://commons.wikimedia.org/wiki/File:Books_HD_(8314929977).jpg`.
+After fixing problem with statements I added extraction of **lexical category** and **language** from lexeme. And I also implemented extraction of additional information from senses and forms. Triples from forms (without statements):
+```
+<http://lex.dbpedia.org/resource/book> <http://lex.dbpedia.org/property/form> <http://lex.dbpedia.org/wikidata/L536-F1> .
+<http://lex.dbpedia.org/wikidata/L536-F1> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/L536-F1> .
+<http://lex.dbpedia.org/resource/book> <http://lex.dbpedia.org/property/grammaticalFeature> <http://www.wikidata.org/entity/Q110786> .
+```
+Triples from senses (without statements): 
+```
+<http://lex.dbpedia.org/resource/document> <http://lex.dbpedia.org/property/lexicalSense> <http://lex.dbpedia.org/wikidata/L536-S1> .
+<http://lex.dbpedia.org/wikidata/L536-S1> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/L536-S1> .
+```
 
