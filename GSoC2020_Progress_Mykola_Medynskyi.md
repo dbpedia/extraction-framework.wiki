@@ -11,7 +11,7 @@ DBpedia is a crowd-sourced community effort to extract structured content from t
 
 ## Wikidata Lexemes structure
 
-Lexeme:
+[Lexeme](https://www.mediawiki.org/wiki/Extension:WikibaseLexeme/Data_Model):
 * Lemma
 * Language
 * Lexical category
