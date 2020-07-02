@@ -9,7 +9,7 @@ DBpedia is a crowd-sourced community effort to extract structured content from t
 ## Proposal
 [my proposal](https://docs.google.com/document/d/1sGo8PuM00COH_modEOzzCGyZ9Y_IB5b3Nes8sFdRIog/edit?usp=sharing)
 
-## Additional information about Wikidata Lexemes structure
+## Wikidata Lexemes structure
 
 Lexeme:
 * Lemma
