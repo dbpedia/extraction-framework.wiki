@@ -9,6 +9,21 @@ DBpedia is a crowd-sourced community effort to extract structured content from t
 ## Proposal
 [my proposal](https://docs.google.com/document/d/1sGo8PuM00COH_modEOzzCGyZ9Y_IB5b3Nes8sFdRIog/edit?usp=sharing)
 
+## Additional information about Wikidata Lexemes structure
+
+Lexeme:
+* Lemma
+* Language
+* Lexical category
+* Statements
+* Forms:
+  - Representation
+  - Grammatical Features
+  - Statements
+* Senses:
+  - Gloss
+  - Statements
+
 ## Progress
 
 ### Bonding period
@@ -59,5 +74,11 @@ Triples from senses (without statements):
 ```
 <http://lex.dbpedia.org/resource/document> <http://lex.dbpedia.org/property/lexicalSense> <http://lex.dbpedia.org/wikidata/L536-S1> .
 <http://lex.dbpedia.org/wikidata/L536-S1> <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/L536-S1> .
+```
+Example of triples from statements of senses and forms:
+```
+<http://lex.dbpedia.org/resource/document> <http://lex.dbpedia.org/property/P5137> <http://www.wikidata.org/entity/Q571> .
+<http://lex.dbpedia.org/resource/document> <http://lex.dbpedia.org/property/P18> <http://commons.wikimedia.org/wiki/File:Books_HD_(8314929977).jpg> .
+<http://lex.dbpedia.org/resource/book> <http://lex.dbpedia.org/property/P898> "/bʊk/" .
 ```
 
