@@ -100,7 +100,9 @@ val codeToWordMap = Map (
 "Q4833830" -> "preposition")
 ```
 The same solution I used for getting languages by IDs.
+
 Triples after implementing it:
+
 ```
 <http://lex.dbpedia.org/resource/poffertje> <http://lex.dbpedia.org/property/lexicalcategory> <http://lex.dbpedia.org/noun> .
 <http://lex.dbpedia.org/resource/poffertje> <http://dbpedia.org/ontology/language> <http://lex.dbpedia.org/Dutch> .
