@@ -81,7 +81,7 @@ Example of triples from statements of senses and forms:
 <http://lex.dbpedia.org/resource/document> <http://lex.dbpedia.org/property/P18> <http://commons.wikimedia.org/wiki/File:Books_HD_(8314929977).jpg> .
 <http://lex.dbpedia.org/resource/book> <http://lex.dbpedia.org/property/P898> "/bʊk/" .
 ```
-### Week 5 (June 28 - June 5)
+### Week 5 (June 28 - July 5)
 
 On this week I proposed the solution for getting words from entities IDs. The problem was that we needed to represent lexical categories and languages as words but we only had the IDs of them. So the possible solution for it is:
 For example we need to represent lexical category _**noun**_ as a word, but we only have its _**ID Q1084**_. So we can create a map with ID as a key, and a word as a value.
