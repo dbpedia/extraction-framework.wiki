@@ -81,4 +81,28 @@ Example of triples from statements of senses and forms:
 <http://lex.dbpedia.org/resource/document> <http://lex.dbpedia.org/property/P18> <http://commons.wikimedia.org/wiki/File:Books_HD_(8314929977).jpg> .
 <http://lex.dbpedia.org/resource/book> <http://lex.dbpedia.org/property/P898> "/bʊk/" .
 ```
+### Week 5 (June 28 - June 5)
+
+On this week I proposed the solution for getting words from entities IDs. The problem was that we needed to represent lexical categories and languages as words but we only had the IDs of them. So the possible solution for it is:
+For example we need to represent lexical category _**noun**_ as a word, but we only have its _**ID Q1084**_. So we can create a map with ID as a key, and a word as a value.
+And we will have next map:
+```
+val codeToWordMap = Map ("Q1084" -> "noun")
+```
+Below you can see the example of map with some other lexical categories:
+```
+val codeToWordMap = Map (
+"Q1084" -> "noun",
+"Q24905" -> "verb",
+"Q36224" -> "pronoun",
+"Q34698" -> "adjective",
+"Q380057" -> "adverb",
+"Q4833830" -> "preposition")
+```
+The same solution I used for getting languages by IDs.
+Triples after implementing it:
+```
+<http://lex.dbpedia.org/resource/poffertje> <http://lex.dbpedia.org/property/lexicalcategory> <http://lex.dbpedia.org/noun> .
+<http://lex.dbpedia.org/resource/poffertje> <http://dbpedia.org/ontology/language> <http://lex.dbpedia.org/Dutch> .
+```
 
