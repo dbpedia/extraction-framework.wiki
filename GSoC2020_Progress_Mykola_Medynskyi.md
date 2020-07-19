@@ -108,3 +108,37 @@ Triples after implementing it:
 <http://lex.dbpedia.org/resource/poffertje> <http://dbpedia.org/ontology/language> <http://lex.dbpedia.org/Dutch> .
 ```
 
+### Week 6 (June 5 - July 13)
+
+On this week I implemented source type information extraction in Citation Extractor. I used map data structure for type matching of templates to source type. E.g the map for english language templates: 
+```  
+  private val typeInformation: Map[String, String] = Map(
+        "cite book" -> "book",
+        "cite journal" -> "journal",
+        "cite web" -> "website",
+        "cite comic" -> "comic",
+        "comic strip reference" -> "comic_strip",
+        "cite conference" -> "conference_report",
+        "cite case" -> "court_case",
+        "cite encyclopedia" -> "encyclopedia",
+        "cite episode" -> "episode",
+        "cite mailing list" -> "mailing_list",
+        "cite map" -> "map",
+        "cite news" -> "news_article",
+        "cite newsgroup" -> "newsgroup",
+        "cite patent" -> "patent",
+        "cite press release" -> "press_release",
+        "cite AV media" -> "video",
+        "cite video game" -> "video_game"
+    )
+```
+During the extraction process it matches the template and returns the source (e.g. we have “cite web” template and by it we get “website” type of source). Below you can see some extracted triples:
+```
+<http://www.aiga.org/is-archers-use-on-target/%7Cpublisher=aigi> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://dbpedia.org/ontology/website> .
+<http://www.britannica.com/eb/article-9049786/mackenzie-river,> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://dbpedia.org/ontology/encyclopedia> .
+<http://worldblog.msnbc.msn.com/archive/2008/05/06/984755.aspx> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://dbpedia.org/ontology/news_article> .
+```
+I also made some statistics queries on triples extracted from minidump lexemes. I got the next results:
+Number of nouns: 20
+Number of resources: 164
+Number of properties: 23
