@@ -142,3 +142,25 @@ I also made some statistics queries on triples extracted from minidump lexemes. 
 Number of nouns: 20
 Number of resources: 164
 Number of properties: 23
+
+### Week 7 (June 13 - July 21)
+
+On this week I added citation templates for different languages. I added next templates for Russian, Romanian, Spanish, Danish, Polish languages: 
+```
+ "статья.*".r, "книга.*".r, "публикация.*".r, "cita.*".r, "cytuj.*".r, "citare.*".r, "citat.*".r, "kilde.*".r
+```
+The full list of templates is:
+```
+private val citationTemplatesRegex = List("cite.*".r, "citation.*".r, "literatur.*".r, "internetquelle.*".r, "bib.*".r,
+     "статья.*".r, "книга.*".r, "публикация.*".r, "cita.*".r, "cytuj.*".r, "citare.*".r, "citat.*".r, "kilde.*".r)
+```
+I also found out that Citation Extractor should not be used with some other languages because templates in the list above can match quotes instead of citations. For example: `"citation.*"` regex can match citations in English and quotes in French, so according to this I think we should not use Citation Extractor for French language. But on the other hand we can try to make a map for templates from different languages. For example:
+```
+val mapCiatationTemplatesRegexes = Map (
+"en" -> List("cite.*".r, "citation.*".r)
+"de" -> List("literatur.*".r, "internetquelle.*".r, "bib.*".r)
+)
+```
+But the possible problem in this solution can be that some templates from one language can also be used in other languages (e.g. `"cite.*"` is used in english, ukrainian, russian and other languages). Of course, we can add this template in multiple languages, but how can we know if it is not used in others? So, I think this problem must be explored more.
+
+On this week I also implemented first version of Commons Extractor.
