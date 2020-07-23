@@ -163,4 +163,9 @@ val mapCiatationTemplatesRegexes = Map (
 ```
 But the possible problem in this solution can be that some templates from one language can also be used in other languages (e.g. `"cite.*"` is used in english, ukrainian, russian and other languages). Of course, we can add this template in multiple languages, but how can we know if it is not used in others? So, I think this problem must be explored more.
 
-On this week I also implemented first version of Commons Extractor.
+On this week I also implemented first version of Commons Extractor. I reused Infobox Extractor and extracted data from some pages. It doesn't extract all information now but on the next weeks I will try to fix it. Some extracted triples:
+```
+<http://commons.dbpedia.org/resource/File:Pitkämöjärvellä_Kurikassa_e_-_panoramio.jpg> <http://commons.dbpedia.org/property/date> "2013-07-06"^^<http://www.w3.org/2001/XMLSchema#date> .
+<http://commons.dbpedia.org/resource/File:Pitkämöjärvellä_Kurikassa_e_-_panoramio.jpg> <http://commons.dbpedia.org/property/source> <https://web.archive.org/web/20161029073702/http:/www.panoramio.com/photo/92852127> .
+<http://commons.dbpedia.org/resource/File:Pitkämöjärvellä_Kurikassa_e_-_panoramio.jpg> <http://commons.dbpedia.org/property/author> <https://web.archive.org/web/20161029073703/http:/www.panoramio.com/user/2072459%3Fwith_photo_id=92852127> .
+```
