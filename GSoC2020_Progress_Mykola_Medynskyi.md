@@ -143,7 +143,7 @@ Number of nouns: 20
 Number of resources: 164
 Number of properties: 23
 
-### Week 7 (June 13 - July 21)
+### Week 7 (July 13 - July 20)
 
 On this week I added citation templates for different languages. I added next templates for Russian, Romanian, Spanish, Danish, Polish languages: 
 ```
@@ -168,4 +168,41 @@ On this week I also implemented first version of Commons Extractor. I reused Inf
 <http://commons.dbpedia.org/resource/File:Pitkämöjärvellä_Kurikassa_e_-_panoramio.jpg> <http://commons.dbpedia.org/property/date> "2013-07-06"^^<http://www.w3.org/2001/XMLSchema#date> .
 <http://commons.dbpedia.org/resource/File:Pitkämöjärvellä_Kurikassa_e_-_panoramio.jpg> <http://commons.dbpedia.org/property/source> <https://web.archive.org/web/20161029073702/http:/www.panoramio.com/photo/92852127> .
 <http://commons.dbpedia.org/resource/File:Pitkämöjärvellä_Kurikassa_e_-_panoramio.jpg> <http://commons.dbpedia.org/property/author> <https://web.archive.org/web/20161029073703/http:/www.panoramio.com/user/2072459%3Fwith_photo_id=92852127> .
+```
+### Week 8-9 (July 20 - August 3)
+On this two weeks I tested Citation Extractor. I made SHACL tests for some triples that were extracted from wikipedia pages from different languages. Below you can see the example of SHACL test:
+```
+<#Citaition_type>
+	a sh:NodeShape ;
+	sh:targetNode <http://johnkstuff.blogspot.com/2007/11/bio-in-progress.html> ;
+
+	sh:property [
+		sh:path rdf:type ;
+		sh:hasValue <http://dbpedia.org/ontology/website> ;
+	] .
+
+<#Citation_polish_language>
+	a sh:NodeShape ;
+	sh:targetNode <http://books.google.com/books%3Fvid=ISBN978-83-04-04985-7>  ;
+
+	sh:property [
+		sh:path <http://pl.dbpedia.org/property/tytuł> ;
+		sh:hasValue "Polska-Niemcy. Stosunki polityczne od zarania po czasy najnowsze" ;
+	] .
+```
+During minidump testing I got some errors that are related to georss.org. This website is used in "IRI Coverage Tests" and as I understand during the http request to this website it returns error. This causes because georss.org is not responding now. So I created the issue where I described this problem https://github.com/dbpedia/extraction-framework/issues/643 . 
+I also continue working on Commons Extractor and debugging other extractors to find out how to extract data from blocks like permission, location and from some others.
+Below you can see wikimedia commons template example from which the data must be extracted:
+```
+  {{Information
+  |description=Spielbichler, Ötscher
+  |date={{Taken on|2013-07-20|location=Austria}}
+  |source=https://web.archive.org/web/20161029204523/http://www.panoramio.com/photo/95370653
+  |author=[https://web.archive.org/web/20161029204525/http://www.panoramio.com/user/7863635?with_photo_id=95370653 Martin Cígler]
+  |permission={{cc-by-sa-3.0|Martin Cígler}}
+  {{Panoramioreview|Panoramio upload bot|2017-02-27}}
+  |other_versions=
+  |other_fields={{Information field|Name=Tags&lt;br /&gt;(from Panoramio photo page)|Value=&lt;code&gt;Mitterbach am Erlaufsee&lt;/code&gt;, &lt;code&gt;Austria&lt;/code&gt;}}
+  }}
+  {{Location|47.842385|15.18377|source:Panoramio}}
 ```
