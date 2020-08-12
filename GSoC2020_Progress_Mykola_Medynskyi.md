@@ -206,3 +206,26 @@ Below you can see wikimedia commons template example from which the data must be
   }}
   {{Location|47.842385|15.18377|source:Panoramio}}
 ```
+### Week 10 (August 3 - August 10)
+
+On this week I continued testing Citation Extractor using SHACL tests. I learned more about how SHACL works and created some generic tests for checking the extracted triples. For example: 
+```
+<#Citation_english_language_date_datatype_validation>
+	a sh:NodeShape  ;
+	sh:targetSubjectsOf <http://dbpedia.org/property/date>   ;
+	sh:property [
+		sh:path <http://dbpedia.org/property/date>  ;
+		sh:or (
+		    [
+		    	sh:datatype xsd:string;
+		    ]
+		    [
+		        sh:datatype xsd:date;
+		    ]
+		)
+
+	] .
+```
+As you know date can be only a string or date datatype and that's why this test check if triple with property <http://dbpedia.org/property/date> has type string or date. I also made similar tests for properties: last, last1, title, accessdate, work, page, isbn.
+And I also continue working on Commons Extractor. When I was debugging the code of Infobox Extracotr on this week I discovered that for some template nodes it is necessary to implement new parsers for specific fields, like permission or location. So, I keep trying to implement them.
+And on this week my branch was merged with master branch.
