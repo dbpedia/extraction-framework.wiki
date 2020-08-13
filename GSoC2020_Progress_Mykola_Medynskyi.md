@@ -9,6 +9,10 @@ DBpedia is a crowd-sourced community effort to extract structured content from t
 ## Proposal
 [my proposal](https://docs.google.com/document/d/1sGo8PuM00COH_modEOzzCGyZ9Y_IB5b3Nes8sFdRIog/edit?usp=sharing)
 
+## My working branch
+
+[branch](https://github.com/dbpedia/extraction-framework/tree/gsoc-mykola)
+
 ## Wikidata Lexemes structure
 
 [Lexeme](https://www.mediawiki.org/wiki/Extension:WikibaseLexeme/Data_Model):
