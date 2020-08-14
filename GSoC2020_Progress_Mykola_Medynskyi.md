@@ -1,6 +1,6 @@
 # Extending DIEF
 ## Description
-DBpedia is a crowd-sourced community effort to extract structured content from the various Wikimedia projects which is publicly available for everyone on the Web. This project will improve the DBpedia extraction (https://github.com/dbpedia/extraction-framework) process which is continuously being developed by community with citations, commons and lexemes information.
+DBpedia is a crowd-sourced community effort to extract structured content from the various Wikimedia projects which is publicly available for everyone on the Web. This project will improve the DBpedia extraction (https://github.com/dbpedia/extraction-framework) process which is continuously being developed by community with citations, commons and lexemes information. https://summerofcode.withgoogle.com/projects/#5192294916947968
 ## Mentors
 * Beyza Yaman
 * Sebastian Hellmann
@@ -12,6 +12,8 @@ DBpedia is a crowd-sourced community effort to extract structured content from t
 ## My working branch
 
 [branch](https://github.com/dbpedia/extraction-framework/tree/gsoc-mykola)
+
+
 
 ## Wikidata Lexemes structure
 
