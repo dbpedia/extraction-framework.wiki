@@ -151,7 +151,7 @@ Number of properties: 23
 
 ### Week 7 (July 13 - July 20)
 
-On this week I added citation templates for different languages. I added next templates for Russian, Romanian, Spanish, Danish, Polish languages: 
+This week I added citation templates for different languages. I added next templates for Russian, Romanian, Spanish, Danish, Polish languages: 
 ```
  "статья.*".r, "книга.*".r, "публикация.*".r, "cita.*".r, "cytuj.*".r, "citare.*".r, "citat.*".r, "kilde.*".r
 ```
@@ -160,7 +160,7 @@ The full list of templates is:
 private val citationTemplatesRegex = List("cite.*".r, "citation.*".r, "literatur.*".r, "internetquelle.*".r, "bib.*".r,
      "статья.*".r, "книга.*".r, "публикация.*".r, "cita.*".r, "cytuj.*".r, "citare.*".r, "citat.*".r, "kilde.*".r)
 ```
-I also found out that Citation Extractor should not be used with some other languages because templates in the list above can match quotes instead of citations. For example: `"citation.*"` regex can match citations in English and quotes in French, so according to this I think we should not use Citation Extractor for French language. But on the other hand we can try to make a map for templates from different languages. For example:
+I also found out that Citation Extractor should not be used with some other languages because templates in the list above can match quotes instead of citations. For example: `"citation.*"` regex can match citations in English and quotes in French, so according to this, I think we should not use Citation Extractor for the French language. But on the other hand, we can try to make a map for templates from different languages. For example:
 ```
 val mapCiatationTemplatesRegexes = Map (
 "en" -> List("cite.*".r, "citation.*".r)
@@ -196,7 +196,7 @@ On this two weeks I tested Citation Extractor. I made SHACL tests for some tripl
 		sh:hasValue "Polska-Niemcy. Stosunki polityczne od zarania po czasy najnowsze" ;
 	] .
 ```
-During minidump testing I got some errors that are related to georss.org. This website is used in "IRI Coverage Tests" and as I understand during the http request to this website it returns error. This causes because georss.org is not responding now. So I created the issue where I described this problem https://github.com/dbpedia/extraction-framework/issues/643 . 
+During minidump testing, I got some errors that are related to georss.org. This website is used in "IRI Coverage Tests" and as I understand during the http request to this website it returns error. This causes because georss.org is not responding now. So I created the issue where I described this problem https://github.com/dbpedia/extraction-framework/issues/643 . 
 I also continue working on Commons Extractor and debugging other extractors to find out how to extract data from blocks like permission, location and from some others.
 Below you can see wikimedia commons template example from which the data must be extracted:
 ```
@@ -214,7 +214,7 @@ Below you can see wikimedia commons template example from which the data must be
 ```
 ### Week 10 (August 3 - August 10)
 
-On this week I continued testing Citation Extractor using SHACL tests. I learned more about how SHACL works and created some generic tests for checking the extracted triples. For example: 
+This week I continued testing Citation Extractor using SHACL tests. I learned more about how SHACL works and created some generic tests for checking the extracted triples. For example: 
 ```
 <#Citation_english_language_date_datatype_validation>
 	a sh:NodeShape  ;
@@ -232,6 +232,39 @@ On this week I continued testing Citation Extractor using SHACL tests. I learned
 
 	] .
 ```
-As you know date can be only a string or date datatype and that's why this test check if triple with property <http://dbpedia.org/property/date> has type string or date. I also made similar tests for properties: last, last1, title, accessdate, work, page, isbn.
-And I also continue working on Commons Extractor. When I was debugging the code of Infobox Extracotr on this week I discovered that for some template nodes it is necessary to implement new parsers for specific fields, like permission or location. So, I keep trying to implement them.
-And on this week my branch was merged with master branch.
+As you know date can be only a string or date datatype and that's why this test checks if triple with property <http://dbpedia.org/property/date> has type string or date. I also made similar tests for properties: last, last1, title, accessdate, work, page, isbn.
+And I also continue working on Commons Extractor. When I was debugging the code of Infobox Extractor this week I discovered that for some template nodes it is necessary to implement new parsers for specific fields, like permission or location. So, I keep trying to implement them.
+And this week my branch was merged with the master branch.
+
+### Week 11 (August 10 - August 17)
+This week I have implemented the first version of permission extraction in Commons Extractor. It is based on checking if the Property Node contains a **permission** word in the key field (this field in Property Node identifies the name of the property from which we need to get the data). If this property is permission, then it checks the type of the first child node and if it is a template node, it returns Parse Result object with permission value.
+```
+  private def extractPermission(node: PropertyNode) : Option[ParseResult[String]] = {
+      if (node.key.contains("permission")) {
+        if(node.children.nonEmpty){
+          node.children.head match {
+            case item: TemplateNode => {
+              return Some(ParseResult(item.title.decoded, None, Some(xsdStringDt)))
+            }
+          }
+        }
+      }
+      None
+  }
+```
+For example, we have:
+```
+permission={{cc-by-3.0|Harri Hedman}}
+```
+the property in it is `permission` and value is `"Cc-by-3.0"`. So the extracted triple for it will be:
+```
+<http://commons.dbpedia.org/resource/File:Pitkämöjärvellä_Kurikassa_-_panoramio.jpg> <http://commons.dbpedia.org/property/permission> "Cc-by-3.0" .
+```
+
+I also explored that data from Location templates can be extracted with Geo Extractor, so I used it and got next triples:
+```
+<http://commons.dbpedia.org/resource/File:Pitkämöjärvellä_Kurikassa_-_panoramio.jpg> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing> .
+<http://commons.dbpedia.org/resource/File:Pitkämöjärvellä_Kurikassa_-_panoramio.jpg> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "62.580103"^^<http://www.w3.org/2001/XMLSchema#float> .
+<http://commons.dbpedia.org/resource/File:Pitkämöjärvellä_Kurikassa_-_panoramio.jpg> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "22.408805"^^<http://www.w3.org/2001/XMLSchema#float> .
+<http://commons.dbpedia.org/resource/File:Pitkämöjärvellä_Kurikassa_-_panoramio.jpg> <http://www.georss.org/georss/point> "62.580103 22.408805" .
+```
