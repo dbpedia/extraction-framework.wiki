@@ -237,7 +237,7 @@ And I also continue working on Commons Extractor. When I was debugging the code 
 And this week my branch was merged with the master branch.
 
 ### Week 11 (August 10 - August 17)
-This week I have implemented the first version of permission extraction in Commons Extractor. It is based on checking if the Property Node contains a **permission** word in the key field (this field in Property Node identifies the name of the property from which we need to get the data). If this property is permission, then it checks the type of the first child node and if it is a template node, it returns Parse Result object with permission value.
+This week I have implemented the first version of permission extraction in Commons Extractor. It is based on checking if the Property Node contains a **permission** word in the key field (this field in Property Node identifies the name of the property from which we need to get the data). If this property is permission, then it checks the type of the first child node and if it is a template node, it returns Parse Result object with permission value. Below you can see the code of method that parses the permission:
 ```
   private def extractPermission(node: PropertyNode) : Option[ParseResult[String]] = {
       if (node.key.contains("permission")) {
