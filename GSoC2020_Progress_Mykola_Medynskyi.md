@@ -17,7 +17,7 @@ DBpedia is a crowd-sourced community effort to extract structured content from t
 
 https://github.com/dbpedia/extraction-framework/pull/648
 
-### Additional information 
+## Additional information 
 #### Wikidata Lexemes structure
 
 [Lexeme](https://www.mediawiki.org/wiki/Extension:WikibaseLexeme/Data_Model):
