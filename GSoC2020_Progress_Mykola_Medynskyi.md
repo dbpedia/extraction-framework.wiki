@@ -13,9 +13,15 @@ DBpedia is a crowd-sourced community effort to extract structured content from t
 
 [branch](https://github.com/dbpedia/extraction-framework/tree/gsoc-mykola)
 
+## My commits that were merged with the master branch
 
+https://github.com/dbpedia/extraction-framework/pull/648
 
-## Wikidata Lexemes structure
+## 
+
+## Progress
+### Additional information
+#### Wikidata Lexemes structure
 
 [Lexeme](https://www.mediawiki.org/wiki/Extension:WikibaseLexeme/Data_Model):
 * Lemma
@@ -29,8 +35,6 @@ DBpedia is a crowd-sourced community effort to extract structured content from t
 * Senses:
   - Gloss
   - Statements
-
-## Progress
 
 ### Bonding period
 On bonding period I rewrote Wikidata extractors using the last version of Wikidata Toolkit library and made pull request with those changes [https://github.com/dbpedia/extraction-framework/pull/628](https://github.com/dbpedia/extraction-framework/pull/628) . I also added some configurations for Wikidata Lexeme Extractor that will be developed during Coding Period
