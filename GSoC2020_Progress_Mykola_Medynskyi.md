@@ -13,11 +13,11 @@ DBpedia is a crowd-sourced community effort to extract structured content from t
 
 [branch](https://github.com/dbpedia/extraction-framework/tree/gsoc-mykola)
 
-## My commits that were merged with the master branch
+## Pull request with my code
 
 https://github.com/dbpedia/extraction-framework/pull/648
 
-## Additional information 
+## Additional information about Wikidata Lexeme
 #### Wikidata Lexemes structure
 
 [Lexeme](https://www.mediawiki.org/wiki/Extension:WikibaseLexeme/Data_Model):
@@ -272,3 +272,6 @@ I also explored that data from Location templates can be extracted with Geo Extr
 <http://commons.dbpedia.org/resource/File:Pitkämöjärvellä_Kurikassa_-_panoramio.jpg> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "22.408805"^^<http://www.w3.org/2001/XMLSchema#float> .
 <http://commons.dbpedia.org/resource/File:Pitkämöjärvellä_Kurikassa_-_panoramio.jpg> <http://www.georss.org/georss/point> "62.580103 22.408805" .
 ```
+## Future work
+
+In my opinion, Wikimedia Commons must be more explored and I also think that the current implementation of permissions extraction can be extended with regexes that will be used for matching permissions. Because in the current implementation it only checks the permission by word **permission** but those permissions can also be in property **license** so I think that mapping of permissions must be remade and extended with regex matching.
