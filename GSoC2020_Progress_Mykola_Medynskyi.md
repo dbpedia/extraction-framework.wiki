@@ -272,6 +272,37 @@ I also explored that data from Location templates can be extracted with Geo Extr
 <http://commons.dbpedia.org/resource/File:Pitkämöjärvellä_Kurikassa_-_panoramio.jpg> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "22.408805"^^<http://www.w3.org/2001/XMLSchema#float> .
 <http://commons.dbpedia.org/resource/File:Pitkämöjärvellä_Kurikassa_-_panoramio.jpg> <http://www.georss.org/georss/point> "62.580103 22.408805" .
 ```
-## Future work
 
-In my opinion, Wikimedia Commons must be more explored and I also think that the current implementation of permissions extraction can be extended with regexes that will be used for matching permissions. Because in the current implementation it only checks the permission by word **permission** but those permissions can also be in property **license** so I think that mapping of permissions must be remade and extended with regex matching.
+### Week 12 (August 17 - August 24)
+
+On this week I explored that Categories from Wikimedia Commons pages can be extracted with Article Categories Extractor. So now the data from Wikimedia Commons can be extracted with: Infobox, Geo and Article Categories extractors.
+
+## Future work and list of issues
+### Wikimedia Commons Extractor:
+* Wikimedia Commons must be more explored and I also think that the current implementation of permissions extraction can be extended with regexes that will be used for parsing permissions. Because in the current implementation it only checks permission by word **permission** but those permissions can also be in other properties, so I think that mapping of permissions must be remade and extended with regex matching.
+* implement license extraction from pages
+* implement data extraction from nested templates in infoboxes (e.g from **other_field** parameter) 
+### Citation Extractor:
+* can be extended with more templates from other languages
+* can be also changed the mapping of citations and used a map of languages (as a key) and templates list (as a value) instead of the templates regexes list (see Week 7 in this blog)
+* change some regexes for better parsing data from citation infoboxes. For example, we have this citation:
+```
+{{cite news |last=Soper |first=Taylor |date= February 11, 2015  
+|title=Silicon Desert: How Phoenix is quickly—and quietly—becoming a hub for innovation 
+|url= http://www.geekwire.com/2015/silicon-desert-phoenix-quickly-quietly-becoming-hub-innovation/|newspaper=[[GeekWire]] 
+|location=
+|access-date=May 15, 2016 }}&lt;/ref&gt;
+```
+And extracted url from it:
+```
+<http://www.geekwire.com/2015/silicon-desert-phoenix-quickly-quietly-becoming-hub-innovation/%7Cnewspaper=geekwire> <http://dbpedia.org/property/url> "http://www.geekwire.com/2015/silicon-desert-phoenix-quickly-quietly-becoming-hub-innovation/|newspaper=GeekWire" .
+```
+As you can see here, it added `newspaper=GeekWire` to the extracted value. And as I understand, the problem is in some regexes, so some regexes must be changed.
+The output for the example above should be:
+```
+<http://www.geekwire.com/2015/silicon-desert-phoenix-quickly-quietly-becoming-hub-innovation/%7Cnewspaper=geekwire> <http://dbpedia.org/property/url> "http://www.geekwire.com/2015/silicon-desert-phoenix-quickly-quietly-becoming-hub-innovation/" .
+
+<http://www.geekwire.com/2015/silicon-desert-phoenix-quickly-quietly-becoming-hub-innovation/%7Cnewspaper=geekwire> <http://dbpedia.org/property/newspaper> "GeekWire" .
+```
+### Wikidata Lexeme Extractor
+Here is the link with notes: https://docs.google.com/document/d/1x13LRTSPzLpxn4E0imuq6zTjsPMEg-B-mwJr1esHNxo/edit?usp=sharing 
