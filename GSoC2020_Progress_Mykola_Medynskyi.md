@@ -277,6 +277,13 @@ I also explored that data from Location templates can be extracted with Geo Extr
 
 On this week I explored that Categories from Wikimedia Commons pages can be extracted with Article Categories Extractor. So now the data from Wikimedia Commons can be extracted with: Infobox, Geo and Article Categories extractors.
 
+## What I have done
+* rewrote Wikidata Extractors from old version of Wikidata Toolkit library to the latest
+* implemented Lexeme Extractor that extracts data from Wikidata Lexemes
+* extended Citation Extractor with the citation source type information extraction and added some new regexes for matching templates from different languages 
+* explored existing extractors and used Infobox, Geo and Article Categories extractors for extraction data from Wikimedia Commons pages
+* used Infobox Extractor for extracting data from Wikimedia Commons pages infoboxes and implemented permission extraction 
+
 ## Future work and list of issues
 ### Wikimedia Commons Extractor:
 * Wikimedia Commons must be more explored and I also think that the current implementation of permissions extraction can be extended with regexes that will be used for parsing permissions. Because in the current implementation it only checks permission by word **permission** but those permissions can also be in other properties, so I think that mapping of permissions must be remade and extended with regex matching.
