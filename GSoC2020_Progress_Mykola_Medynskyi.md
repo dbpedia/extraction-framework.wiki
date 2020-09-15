@@ -304,7 +304,7 @@ And extracted url from it:
 ```
 <http://www.geekwire.com/2015/silicon-desert-phoenix-quickly-quietly-becoming-hub-innovation/%7Cnewspaper=geekwire> <http://dbpedia.org/property/url> "http://www.geekwire.com/2015/silicon-desert-phoenix-quickly-quietly-becoming-hub-innovation/|newspaper=GeekWire" .
 ```
-As you can see here, it added `newspaper=GeekWire` to the extracted value. And as I understand, the problem is in some regexes, so some regexes must be changed.
+As you can see here, it added `newspaper=GeekWire` to the extracted value. And as I understand, the problem is in some regexes, so some regexes maybe must be changed.
 The output for the example above should be:
 ```
 <http://www.geekwire.com/2015/silicon-desert-phoenix-quickly-quietly-becoming-hub-innovation/%7Cnewspaper=geekwire> <http://dbpedia.org/property/url> "http://www.geekwire.com/2015/silicon-desert-phoenix-quickly-quietly-becoming-hub-innovation/" .
