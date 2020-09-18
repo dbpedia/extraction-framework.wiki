@@ -95,15 +95,18 @@ override def extract(page: WikiPage, subjectUri: String) : Seq[Quad] =
     else Seq(new Quad(context.language, DBpediaDatasets.Labels, subjectUri, labelProperty, label, page.sourceIri, context.ontology.datatypes("rdf:langString")))
   }
 ```
-In this extractor we implement method `extract`. `page.title.namespace != Namespace.Main` checks if the page is not article; `!ExtractorUtils.titleContainsCommonsMetadata(page.title)` checks if the title of Wiki page is not on the Commons or contains metadata. 
-After then we get the label in the line `val label = page.title.decoded`. If the label is not empty we return a triple where:
+In this extractor we implement method `extract`. `page.title.namespace != Namespace.Main` checks if the page is not article; `!ExtractorUtils.titleContainsCommonsMetadata(page.title)` checks if the title of Wiki page is not on the Commons or contains metadata. If all this statements are *true* - we return empty Seq. If at least one statement is false, we take the label in the line `val label = page.title.decoded` and then create a triple in this part of code `new Quad(context.language, DBpediaDatasets.Labels, subjectUri, labelProperty, label, page.sourceIri, context.ontology.datatypes("rdf:langString")`. 
+Here we have:
 ```
 dataset - DBpediaDatasets.Labels, 
 subject - subjectUri, 
 predicate - labelProperty,
 object - label
+datatype - context.ontology.datatypes("rdf:langString")
 ```
-
+The datatype `context.ontology.datatypes("rdf:langString")` shows that our object is the string with *language tag*. Below you can see the example of a triple produced by Label Extractor:
+`<http://dbpedia.org/resource/Samsung> <http://www.w3.org/2000/01/rdf-schema#label> "Samsung"@en .`
+ In other extractors, you may see that datatype can also be `null`, it means that object is *url*.
 
 
 ## Useful links
