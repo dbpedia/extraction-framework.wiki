@@ -81,7 +81,28 @@ object - alias
 ```
 
 ## How to implement Wikipedia Extractor
-You 
+The Extractors for Wikipedia pages are usually extended with `WikiPageExtractor` or `PageNodeExtractor`. `PageNodeExtractor` is usually used when you want to work with the Wikitext AST (most common case); `WikiPageExtractor` is used when you want to work only with the page metadata. e.g.`RedirectExtractor`, `LabelExtractor` .
+
+So let's see an example. Label Extractor extracts page title.  
+```
+override def extract(page: WikiPage, subjectUri: String) : Seq[Quad] =
+  {
+    if(page.title.namespace != Namespace.Main && !ExtractorUtils.titleContainsCommonsMetadata(page.title)) return Seq.empty
+
+    val label = page.title.decoded
+    
+    if(label.isEmpty) Seq.empty
+    else Seq(new Quad(context.language, DBpediaDatasets.Labels, subjectUri, labelProperty, label, page.sourceIri, context.ontology.datatypes("rdf:langString")))
+  }
+```
+In this extractor we implement method `extract`. `page.title.namespace != Namespace.Main` checks if the page is not article; `!ExtractorUtils.titleContainsCommonsMetadata(page.title)` checks if the title of Wiki page is not on the Commons or contains metadata. 
+After then we get the label in the line `val label = page.title.decoded`. If the label is not empty we return a triple where:
+```
+dataset - DBpediaDatasets.Labels, 
+subject - subjectUri, 
+predicate - labelProperty,
+object - label
+```
 
 
 
