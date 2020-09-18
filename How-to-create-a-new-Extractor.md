@@ -12,7 +12,7 @@ If you have problems with the download of the dump using the tutorials above, yo
 ### wikipedias.csv file error
 This file is created if the download was failed. So if you will try to download the dump in other ways and try to extract the data from it, you will get an errors until you will have not deleted this file. So, delete this file if it was created after failed download.
 
-## First steps
+## How to implement Wikidata Extractor
 Firstly you need to create a class that is extended from *JsonNodeExtractor*. Then you need to implement `extract` method. E.g.  `override def extract(page: JsonNode, subjectUri: String): Seq[Quad]` . The extract method is the method that is responsible for the data extraction. As you can see it contains a parameter with JsonNode class type. JsonNode class has two variables: *wikiPage* and *wikiDataDocument*.
 Json Node class:
 ```
@@ -80,7 +80,7 @@ predicate - aliasProperty,
 object - alias
 ```
 
-
+## How to implement Wikipedia Extractor
 
 
 
