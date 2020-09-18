@@ -78,6 +78,7 @@ dataset - DBpediaDatasets.WikidataProperty,
 subject - subjectUri, 
 predicate - aliasProperty,
 object - alias
+datatype - context.ontology.datatypes("rdf:langString")
 ```
 
 ## How to implement Wikipedia Extractor
@@ -104,7 +105,7 @@ predicate - labelProperty,
 object - label
 datatype - context.ontology.datatypes("rdf:langString")
 ```
-The datatype `context.ontology.datatypes("rdf:langString")` shows that our object is the string with *language tag*. Below you can see the example of a triple produced by Label Extractor:
+The datatype `context.ontology.datatypes("rdf:langString")` shows that our object is the *string with language tag*. Below you can see the example of a triple produced by Label Extractor:
 `<http://dbpedia.org/resource/Samsung> <http://www.w3.org/2000/01/rdf-schema#label> "Samsung"@en .`
  In other extractors, you may see that datatype can also be `null`, it means that object is *url*.
 
