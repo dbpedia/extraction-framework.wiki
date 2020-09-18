@@ -109,6 +109,13 @@ The datatype `context.ontology.datatypes("rdf:langString")` shows that our objec
 `<http://dbpedia.org/resource/Samsung> <http://www.w3.org/2000/01/rdf-schema#label> "Samsung"@en .`
  In other extractors, you may see that datatype can also be `null`, it means that object is *url*.
 
+## Run Minidump Tests
+After you have implemented some new Extractor, you need to run minidump tests. Firstly you need to open `core` directory in the command line and execute `mvn install`, this command will recompile code in the `core` module. Then open `dump` directory in the command line and run `mvn test` command, it will run minidump tests.
+Some additional information about it you can find here: http://dev.dbpedia.org/Testing_on_Minidumps 
+
+## Write SHACL tests
+http://dev.dbpedia.org/Integrating_SHACL_Tests 
+## 
 
 ## Useful links
 1. WikidataToolkit JsonDeserializer: https://github.com/Wikidata/Wikidata-Toolkit/blob/9d17dd7e1b199189145088e5220ed6f05d9e31e5/wdtk-datamodel/src/main/java/org/wikidata/wdtk/datamodel/helpers/JsonDeserializer.java 
