@@ -81,7 +81,7 @@ object - alias
 ```
 
 ## How to implement Wikipedia Extractor
-
+You 
 
 
 
