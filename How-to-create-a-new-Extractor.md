@@ -25,7 +25,7 @@ class JsonNode  (
   def toWikiText: String = ""
 }
 ```
-The *WikiPage class* represents the Wikipedia/Wikidata/Wikmedia Commons page. It consist of many fields that contains many different variables: `id, title, redirect, revision, timestamp, contributorID, contributorName, source, format`. Wikitext of the page from which you want to extract the data you can find in *source* field. 
+The *WikiPage class* represents the Wikipedia/Wikidata/Wikmedia Commons page. It consist of many fields that contains many different variables: `id, title, redirect, revision, timestamp, contributorID, contributorName, source, format`. You can find *Wikitext* of the page from which you want to extract the data in the `source` field. 
 
 So, if you want to get data from wikitext, you need to deserialize the source. But before this you need to check what type of entity you have because if the input data is Wikidata Etem but you want it to deserialize as Wikidata Lexeme, you will get the error. To prevent this error in each wikidata extractor we check the type of entity by namespace. Let's look at the [Wikidata Property Extractor](https://github.com/dbpedia/extraction-framework/blob/5f437a90d647b50235f1ee64a85e9aa9d794b469/core/src/main/scala/org/dbpedia/extraction/mappings/wikidata/WikidataPropertyExtractor.scala#L33):
 ```
