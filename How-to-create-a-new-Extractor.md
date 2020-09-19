@@ -96,7 +96,7 @@ override def extract(page: WikiPage, subjectUri: String) : Seq[Quad] =
     else Seq(new Quad(context.language, DBpediaDatasets.Labels, subjectUri, labelProperty, label, page.sourceIri, context.ontology.datatypes("rdf:langString")))
   }
 ```
-In this extractor we implement method `extract`. `page.title.namespace != Namespace.Main` checks if the page is not article; `!ExtractorUtils.titleContainsCommonsMetadata(page.title)` checks if the title of Wiki page is not on the Commons or contains metadata. If all this statements are *true* - we return empty Seq. If at least one statement is false, we take the label in the line `val label = page.title.decoded` and then create a triple in this part of code `new Quad(context.language, DBpediaDatasets.Labels, subjectUri, labelProperty, label, page.sourceIri, context.ontology.datatypes("rdf:langString")`. 
+In this extractor we implement method `extract`. `page.title.namespace != Namespace.Main` checks the code of our page and if it is not page with namespace code that has Namespace.Main - it will skip this page (in Wikidata example you could see the simillar if statement); `!ExtractorUtils.titleContainsCommonsMetadata(page.title)` checks if the title of Wiki page is not on the Commons or contains metadata. If all this statements are *true* - we return empty Seq. If at least one statement is false, we take the label in the line `val label = page.title.decoded` and then create a triple in this part of code `new Quad(context.language, DBpediaDatasets.Labels, subjectUri, labelProperty, label, page.sourceIri, context.ontology.datatypes("rdf:langString")`. 
 Here we have:
 ```
 dataset - DBpediaDatasets.Labels, 
