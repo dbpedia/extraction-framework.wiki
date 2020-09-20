@@ -1,7 +1,6 @@
 # How to start developing new Extractor (not completed)
 
-## Wikidata extractors overview
-The Wikidata pages are represented in xml+json format. For parsing all the data from Wikidata entities, the Extraction Framework uses Wikidata Toolkit Library. Wikidata Toolkit library is the main library for wikidata extractors because it contains all necessary methods for getting data from each entity. 
+
 ## Setting everything up
 Detailed information on how to start working with the extraction framework you can find here https://github.com/dbpedia/extraction-framework/blob/master/documentation/quickstart.md#1-setting-everything-up . There is also a tutorial in wikis how to setup IntelliJ IDEA: https://github.com/dbpedia/extraction-framework/wiki/Setting-up-intellij-idea .
 ## Try to download and extract
@@ -13,6 +12,9 @@ If you have problems with the download of the dump using the tutorials above, yo
 This file will be created if the download fails. So if you will try to download the dump in other ways and try to extract the data from it, you will get an errors until you will have not deleted this file. So, delete this file if it was created after failed download.
 
 ## How to implement Wikidata Extractor
+### Wikidata extractors overview
+The Wikidata pages are represented in xml+json format. For parsing all the data from Wikidata entities, the Extraction Framework uses Wikidata Toolkit Library. Wikidata Toolkit library is the main library for wikidata extractors because it contains all necessary methods for getting data from each entity. 
+### Implementation
 Firstly you need to create a class that is extended from *JsonNodeExtractor*. Then you need to implement `extract` method. E.g.  `override def extract(page: JsonNode, subjectUri: String): Seq[Quad]` . The extract method is the method that is responsible for the data extraction. As you can see it contains a parameter with JsonNode class type. JsonNode class has two variables: *wikiPage* and *wikiDataDocument*.
 Json Node class:
 ```
@@ -109,11 +111,22 @@ The datatype `context.ontology.datatypes("rdf:langString")` shows that our objec
 `<http://dbpedia.org/resource/Samsung> <http://www.w3.org/2000/01/rdf-schema#label> "Samsung"@en .`
  In other extractors, you may see that datatype can also be `null`, it means that object is *url*.
 
-## Run Minidump Tests
-After you have implemented some new Extractor, you need to run minidump tests. Firstly you need to open `core` directory in the command line and execute `mvn install`, this command will recompile code in the `core` module. Then open `dump` directory in the command line and run `mvn test` command, it will run minidump tests.
-Some additional information about it you can find here: http://dev.dbpedia.org/Testing_on_Minidumps 
+## How to implement new Wikimedia Commons Files extractor
 
+Firstly, check the type of your page in `extract` method, you can do it in this way: 
+```
+if (page.title.namespace == Namespace.File){
+// your code
+}
+```
+Then you need to implement the algorithm of specific data extraction (e.g. Licenses) from it. For Wikimedia Commons it will be also good to extend [commons minidump](https://github.com/dbpedia/extraction-framework/tree/master/dump/src/test/resources/minidumps/commons) with some new pages. Information of how to work with minidump, you can find here: http://dev.dbpedia.org/Testing_on_Minidumps .
 ## Write SHACL tests
+
+## Run Minidump Tests
+After you have implemented some new Extractor, you need to run minidump tests. Firstly you need to open `core` directory in the command line and execute `mvn install`, this command will recompile code in the `core` module. Then open `dump` directory in the command line and run `mvn test` command, it will run minidump tests. You can also extend the minidump with your 
+Some additional information about it you can find here: http://dev.dbpedia.org/Testing_on_Minidumps .
+
+
 http://dev.dbpedia.org/Integrating_SHACL_Tests 
 ## 
 
