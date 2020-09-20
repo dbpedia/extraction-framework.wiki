@@ -1,4 +1,4 @@
-# How to start developing new Extractor 
+# How to create a new Extractor
 
 
 ## Setting everything up
