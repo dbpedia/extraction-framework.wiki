@@ -120,14 +120,16 @@ if (page.title.namespace == Namespace.File){
 }
 ```
 Then you need to implement the algorithm of specific data extraction (e.g. Licenses) from it. For Wikimedia Commons it will be also good to extend [commons minidump](https://github.com/dbpedia/extraction-framework/tree/master/dump/src/test/resources/minidumps/commons) with some new pages. Information of how to work with minidump, you can find here: http://dev.dbpedia.org/Testing_on_Minidumps .
+
 ## Write SHACL tests
+http://dev.dbpedia.org/Integrating_SHACL_Tests 
 
 ## Run Minidump Tests
 After you have implemented some new Extractor, you need to run minidump tests. Firstly you need to open `core` directory in the command line and execute `mvn install`, this command will recompile code in the `core` module. Then open `dump` directory in the command line and run `mvn test` command, it will run minidump tests. You can also extend the minidump with your 
 Some additional information about it you can find here: http://dev.dbpedia.org/Testing_on_Minidumps .
 
 
-http://dev.dbpedia.org/Integrating_SHACL_Tests 
+
 ## 
 
 ## Useful links
