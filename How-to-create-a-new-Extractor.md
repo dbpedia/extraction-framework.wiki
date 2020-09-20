@@ -1,4 +1,4 @@
-# How to start developing new Extractor (not completed)
+# How to start developing new Extractor 
 
 
 ## Setting everything up
