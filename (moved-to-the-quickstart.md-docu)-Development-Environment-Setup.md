@@ -1,3 +1,10 @@
+Content moved to: https://github.com/dbpedia/extraction-framework/blob/master/documentation/quickstart.md
+
+In near future, discard this wiki page.
+
+
+
+
 Before you can start developing you need to take care of some prerequisites:
 
 * **DBpedia Extraction Framework** Get the most recent revision from the [Github repository](https://github.com/dbpedia/extraction-framework).
