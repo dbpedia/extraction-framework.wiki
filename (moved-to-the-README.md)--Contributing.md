@@ -1,3 +1,7 @@
+The content below has been adapted and marged in the README.md
+
+### TODO: In near future, discard this wiki page.
+
 (Copied from DBpedia-Spotlight, TODO: adapt for DBpedia)
 
 First of all, thank you for helping! :) This page attempts to set some guidelines on how to contribute to the code base.
