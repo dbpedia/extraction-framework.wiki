@@ -285,7 +285,7 @@ On this week I explored that Categories from Wikimedia Commons pages can be extr
 * used Infobox Extractor for extracting data from Wikimedia Commons pages infoboxes and implemented permission extraction 
 
 ## Future work and list of issues
-### Wikimedia Commons Extractor:
+### Wikimedia Commons Files Extractor:
 * Wikimedia Commons must be more explored and I also think that the current implementation of permissions extraction can be extended with regexes that will be used for parsing permissions. Because in the current implementation it only checks permission by word **permission** but those permissions can also be in other properties, so I think that mapping of permissions must be remade and extended with regex matching.
 * implement license extraction from pages
 * implement data extraction from nested templates in infoboxes (e.g from **other_field** parameter) 
