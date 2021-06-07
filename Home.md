@@ -4,16 +4,16 @@
 *DBpedia* is a crowd-sourced community effort to extract structured information from Wikipedia and to make this information available on the Web. DBpedia allows you to make sophisticated queries against Wikipedia, and to link other data sets on the Web to Wikipedia data. We hope this will make it easier for the amazing amount of information in Wikipedia to be used in new and interesting ways, and that it might inspire new mechanisms for navigating, linking, and improving the encyclopedia itself.
 
 If you are a **user**, you may want to check:
-* a few [DBpedia applications](http://wiki.dbpedia.org/services-resources/dbpedia-applications)
+* A few [DBpedia applications](http://wiki.dbpedia.org/services-resources/dbpedia-applications)
 * How to [access DBpedia Data](http://wiki.dbpedia.org/OnlineAccess)
 
 If you are a **developer**:
 * [Development Environment Setup](wiki/Development-Environment-Setup)
 * Some [extraction instructions](wiki/Extraction-Instructions)
 * Use [DBpedia from Maven](wiki/Maven-Instructions)
-* Write you own [new extractor](wiki/New-Extractor)
+* Write your own [new extractor](wiki/New-Extractor)
 * See some tips on [how to join the community](wiki/Joining-the-Community)
-* Read the guide lines of [how to contribute](wiki/Contributing)
+* Read the guidelines of [how to contribute](wiki/Contributing)
 * How to set up your dev environment with [IntelliJ](wiki/Setting-up-IntelliJ-IDEA) or [Eclipse](wiki/Setting-up-eclipse)
 * Want to help with [internationalization](http://wiki.dbpedia.org/Internationalization)?
 
