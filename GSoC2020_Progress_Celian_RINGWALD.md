@@ -20,7 +20,7 @@ https://github.com/datalogism/extraction-framework/tree/gsoc-celian
 
 ### Bonding period 
 * intiate a working space : github fork + wiki preparation
-* 
+* creation of wikimedia account
 * First meeting : 8<sup>th</sup> June
 
 
