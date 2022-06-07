@@ -18,12 +18,20 @@ https://github.com/datalogism/extraction-framework/tree/gsoc-celian
 ## Progress
 
 
-### Bonding period
+### Bonding period 
+* intiate a working space : github fork + wiki preparation
+* 
+* First meeting : 8<sup>th</sup> June
 
 
-### Week 1 (June 1 - June 8)
+### Week 1 (June 13 - June 17)
+### Week 2 (June 20 - June 24)
+### Week 3 (June 27 - July 01)
+### Week 4 (July 04 - July 08)
+### Week 5 (July 11 - July 15)
+### Week 6 (July 18 - July 22)
+### First Evaluation: 25<sup>th</sup> July
 
 
-### Week 2 (June 8 - June 15)
 
 
