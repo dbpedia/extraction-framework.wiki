@@ -24,8 +24,27 @@ https://github.com/datalogism/extraction-framework/tree/gsoc-celian
 * First meeting : 8<sup>th</sup> June
 
 
-### Week 1 (June 13 - June 17)
-### Week 2 (June 20 - June 24)
+### Week 1 (June 19 - June 24)
+* Kick-off meeting : How to compare it / Metrics repports 
+=> Focus on English and French chapter
+=> Find a solution for avoiding data traffic jam
+=> Using Marvin for testing 
+
+=> TO DO BOARD :
+*  :black_square_button: Draw UML class of Text extraction process
+*  :black_square_button: [test on ro] - retry-failed_pages param changes
+*  :black_square_button: [test on ro] - play with maxlag param
+*  :black_square_button: [test on ro] - create user agent header
+*  :black_square_button: [test on ro] - exponential strategy 
+*  :black_square_button: [test on ro] - different nb of parralel thread (2 or 3 ?)
+*  :black_square_button: [test on ro] - test Textracts list for abstracts 
+*  :black_square_button: [test on ro] - test multi-API system
+*  :black_square_button: [test on ro] - integrate new API 
+
+=> PROBLEMS :
+* first run on ro ok
+* but run on text seems to have problem > not possible to unzip text archives
+
 ### Week 3 (June 27 - July 01)
 ### Week 4 (July 04 - July 08)
 ### Week 5 (July 11 - July 15)
