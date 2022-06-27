@@ -15,35 +15,25 @@ DBpedia provides monthly releases produced by the DBpedia Extraction Framework. 
 https://github.com/datalogism/extraction-framework/tree/gsoc-celian
 
 
-## Progress
-
-
 ### Bonding period 
 * intiate a working space : github fork + wiki preparation
-* first play with Wikimedia on docker
-* First meeting : 8<sup>th</sup> June
+* first play with Wikimedia on docker > https://github.com/datalogism/mediawiki_docker
+* First meeting : 8<sup>th</sup> June 
 
 
 ### Week 1 (June 19 - June 24)
 * Kick-off meeting : How to compare it / Metrics repports 
-=> Focus on English and French chapter
-=> Find a solution for avoiding data traffic jam
-=> Using Marvin for testing 
+   * Focus on English and French chapter
+   * Find a solution for avoiding data traffic jam
+   * Using Marvin for testing 
 
-=> TO DO BOARD :
-*  :black_square_button: Draw UML class of Text extraction process
-*  :black_square_button: [test on ro] - retry-failed_pages param changes
-*  :black_square_button: [test on ro] - play with maxlag param
-*  :black_square_button: [test on ro] - create user agent header
-*  :black_square_button: [test on ro] - exponential strategy 
-*  :black_square_button: [test on ro] - different nb of parralel thread (2 or 3 ?)
-*  :black_square_button: [test on ro] - test Textracts list for abstracts 
-*  :black_square_button: [test on ro] - test multi-API system
-*  :black_square_button: [test on ro] - integrate new API 
+* Done during the week :
+   * reading documentation on first Mykola/Marvin exploration of the problem [1](https://docs.google.com/document/d/12U0NfCY7XnDEILWj77VmbzvQ_p0zeBmz1lC5AoIcVuA/edit) / [2](https://docs.google.com/document/d/1axWgx9jYe-I_r9ph2Hc7g4poT1LIxI9JaGVy_mKnU04/edit#heading=h.e4bntefey66n) 
+   * test to extract with Marvin Framework 
 
-=> PROBLEMS :
-* first run on ro ok
-* but run on text seems to have problem > not possible to unzip text archives
+### Week 2 (June 27 - July 01)
+* Monday : GSOC Meeting 2 
+* TODO : Write a minidump test suite
 
 ### Week 3 (June 27 - July 01)
 ### Week 4 (July 04 - July 08)
