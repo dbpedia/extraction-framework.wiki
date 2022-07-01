@@ -33,7 +33,8 @@ https://github.com/datalogism/extraction-framework/tree/gsoc-celian
 
 ### Week 2 (June 27 - July 01)
 * Monday : GSOC Meeting 2 
-* TODO : Write a minidump test suite
+* Creation of a script for creating test set of pages based on clickstream for a given lang : https://github.com/datalogism/extraction-framework/blob/gsoc-celian/dump/src/test/bash/create_custom_sample.sh
+* First TestSuite development for testing abstract extraction : https://github.com/datalogism/extraction-framework/blob/gsoc-celian/dump/src/test/scala/org/dbpedia/extraction/dump/ExtractionTestAbstract2.scala
 
 ### Week 3 (June 27 - July 01)
 ### Week 4 (July 04 - July 08)
