@@ -33,7 +33,7 @@ https://github.com/datalogism/extraction-framework/tree/gsoc-celian
 
 ## Test of Mykola/Marvin summary 
 
-* ** Parralel benchmark ** :  
+* Parralel benchmark :  
 | extractor | parallel-process | time | nb pages |
 |-----------|------------------|------|----------|
 | nif       | 1                | 539  | 300      |
