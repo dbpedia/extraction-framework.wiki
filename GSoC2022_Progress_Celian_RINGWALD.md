@@ -31,6 +31,16 @@ https://github.com/datalogism/extraction-framework/tree/gsoc-celian
    * reading documentation on first Mykola/Marvin exploration of the problem [1](https://docs.google.com/document/d/12U0NfCY7XnDEILWj77VmbzvQ_p0zeBmz1lC5AoIcVuA/edit) / [2](https://docs.google.com/document/d/1axWgx9jYe-I_r9ph2Hc7g4poT1LIxI9JaGVy_mKnU04/edit#heading=h.e4bntefey66n) 
    * test to extract with Marvin Framework 
 
+| extractor | parallel-process | time | nb pages |
+|-----------|------------------|------|----------|
+| nif       | 1                | 539  | 300      |
+| plain     | 1                | 228  | 300      |
+| nif       | 2                | 540  | 300      |
+| plain     | 2                | 230  | 300      |
+| nif       | 3                | 565  | 300      |
+| plain     | 3                | 248  | 300      |
+| nif       | 4                | 568  | 300      |
+| plain     | 4                | 230  | 300      |
 ### Week 2 (June 27 - July 01)
 * Monday : GSOC Meeting 2 
 * Creation of a script for creating test set of pages based on clickstream for a given lang : https://github.com/datalogism/extraction-framework/blob/gsoc-celian/dump/src/test/bash/create_custom_sample.sh
