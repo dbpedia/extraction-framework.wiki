@@ -31,9 +31,10 @@ https://github.com/datalogism/extraction-framework/tree/gsoc-celian
    * reading documentation on first Mykola/Marvin exploration of the problem [1](https://docs.google.com/document/d/12U0NfCY7XnDEILWj77VmbzvQ_p0zeBmz1lC5AoIcVuA/edit) / [2](https://docs.google.com/document/d/1axWgx9jYe-I_r9ph2Hc7g4poT1LIxI9JaGVy_mKnU04/edit#heading=h.e4bntefey66n) 
    * test to extract with Marvin Framework 
 
-## Test of Mykola/Marvin summary 
+#### Test of Mykola/Marvin summary 
 
 * Parralel benchmark :  
+
 | extractor | parallel-process | time | nb pages |
 |-----------|------------------|------|----------|
 | nif       | 1                | 539  | 300      |
@@ -55,11 +56,46 @@ https://github.com/datalogism/extraction-framework/tree/gsoc-celian
 
 => parallelizing it is useless !
 
+* On all the dataset for el, sh, ro ,tr : 
 
+| extractor | parallel-process | time |
+|-----------|------------------|------|
+| nif       | 1                | 9h   |
+| plain     | 1                | 3h40 |
+| nif       | 2                | 3h55 |
+| plain     | 2                | 3h   |
+| nif       | 4                | 4    |
+| plain     | 4                | 3h38 |
+
+=> Seem to be faster but is it giving more data ??
+ 
 ### Week 2 (June 27 - July 01)
 * Monday : GSOC Meeting 2 
 * Creation of a script for creating test set of pages based on clickstream for a given lang : https://github.com/datalogism/extraction-framework/blob/gsoc-celian/dump/src/test/bash/create_custom_sample.sh
 * First TestSuite development for testing abstract extraction : https://github.com/datalogism/extraction-framework/blob/gsoc-celian/dump/src/test/scala/org/dbpedia/extraction/dump/ExtractionTestAbstract2.scala
+
+#### First results :
+
+| test_name                                          | lang | nb failed | nb pages | time   | type  |
+|----------------------------------------------------|------|-----------|----------|--------|-------|
+| htmlAbstract_baselist_fr_en_es_it_de_pt2022-07-01  | de   | 2         | 0        | 1.7    | html  |
+| htmlAbstract_baselist_fr_en_es_it_de_pt2022-07-01  | fr   | 3         | 0        | 1.1    | html  |
+| htmlAbstract_baselist_fr_en_es_it_de_pt2022-07-01  | it   | 1         | 0        | 1.1    | html  |
+| htmlAbstract_baselist_fr_en_es_it_de_pt2022-07-01  | es   | 1         | 0        | 1.12   | html  |
+| htmlAbstract_baselist_fr_en_es_it_de_pt2022-07-01  | en   | 23        | 4        | 1.5    | html  |
+| htmlAbstract_baselist_fr_en_es_it_de_pt2022-07-01  | pt   | 1         | 0        | 0.32   | html  |
+| plainAbstract_baselist_fr_en_es_it_de_pt2022-07-01 | de   | 2         | 0        | 0.3    | plain |
+| plainAbstract_baselist_fr_en_es_it_de_pt2022-07-01 | fr   | 3         | 0        | 0.3    | plain |
+| plainAbstract_baselist_fr_en_es_it_de_pt2022-07-01 | it   | 1         | 0        | 0.2    | plain |
+| plainAbstract_baselist_fr_en_es_it_de_pt2022-07-01 | es   | 1         | 0        | 0.2    | plain |
+| plainAbstract_baselist_fr_en_es_it_de_pt2022-07-01 | en   | 23        | 4        | 0.4    | plain |
+| plainAbstract_baselist_fr_en_es_it_de_pt2022-07-01 | pt   | 1         | 0        | 0.2    | plain |
+| htmlAbstract_en_top1000                            | en   | 988       | 12       | 14     | html  |
+| plainAbstract_en_top1000                           | en   | 998       | 2        | 13     | plain |
+| htmlAbstract_en_top100                             | en   | 90        | 10       | 3      | html  |
+| plainAbstract_en_top100                            | en   | 100       | 0        | 1      | plain |
+| plainAbstract_fr_top100                            | fr   | 99        | 1        | 2      | plain |
+| plainAbstract_fr_top1000                           | fr   | failed    | failed   | failed | plain |
 
 ### Week 3 (June 27 - July 01)
 ### Week 4 (July 04 - July 08)
