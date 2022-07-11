@@ -97,7 +97,29 @@ https://github.com/datalogism/extraction-framework/tree/gsoc-celian
 | plainAbstract_fr_top100                            | fr   | 99        | 1        | 2      | plain |
 | plainAbstract_fr_top1000                           | fr   | failed    | failed   | failed | plain |
 
-### Week 3 (June 27 - July 01)
+### Week 3 (July 03 - July 11)
+
+* Docker media wiki : https://github.com/datalogism/mediawiki_docker > Ok 
+But could be very long on large wiki > "English wikipedia" need 6months for being loaded ....
+
+* Abstract extraction test logs : 
+   * output line by lines 
+   * count nb of FailedIOException / FailedOutOfMemoryError / FailedNullPointerException
+
+* Change of sample strategy : from the most views pages to the least views 
+   * Results are the same > extraction failed after the first 10% wikipages
+
+* Open a talk with Wikimedia community : https://www.mediawiki.org/wiki/Topic:Wypyihe84x1a1okt :
+=> Can we have a view of the current rate limit ? NO 
+=> Are the differents MediaWiki Api endpoint share the same limits ? YES
+=> Is the https://en.wikipedia.org/api/rest_v1/ API a best solution ? YES
+
+* Solving the parsing error obtained by the big mini-dump extraction 
+=>  javax.xml.stream.XMLStreamException: ParseError at [row,col]:[517851,1]" Message: expected <title>, found <page>
+=> It was caused by specials characters in URIs
+
+* First tests on requests parameters : using retry-after / max lag / User agent & gzip options 
+
 ### Week 4 (July 04 - July 08)
 ### Week 5 (July 11 - July 15)
 ### Week 6 (July 18 - July 22)
