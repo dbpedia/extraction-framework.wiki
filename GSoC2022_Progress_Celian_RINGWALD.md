@@ -110,6 +110,7 @@ But could be very long on large wiki > "English wikipedia" need 6months for bein
    * Results are the same > extraction failed after the first 10% wikipages
 
 * Open a talk with Wikimedia community : https://www.mediawiki.org/wiki/Topic:Wypyihe84x1a1okt :
+
 => Can we have a view of the current rate limit ? NO 
 => Are the differents MediaWiki Api endpoint share the same limits ? YES
 => Is the https://en.wikipedia.org/api/rest_v1/ API a best solution ? YES
