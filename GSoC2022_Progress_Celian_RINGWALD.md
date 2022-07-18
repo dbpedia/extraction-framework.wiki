@@ -5,6 +5,7 @@ DBpedia provides monthly releases produced by the DBpedia Extraction Framework. 
 
 * Link to the project seed : https://forum.dbpedia.org/t/developing-a-new-dbpedia-abstract-extraction-gsoc2022/1620
 * Link to the proposal : https://summerofcode.withgoogle.com/media/user/8129e10aed83/proposal/d8mMiYASojjvUVPv.pdf
+* Project Tracker : https://docs.google.com/spreadsheets/d/1kMGiDM71Qz4cZNdw86UfpqIDR6dIrieeeOV8b3PimQk/edit#gid=1703594761
 
 ## Mentors
 * Mykola Medynskyi
@@ -127,7 +128,37 @@ https://github.com/datalogism/extraction-framework/tree/gsoc-celian
 
 * First tests on requests parameters : using retry-after / max lag / User agent & gzip options 
 
-### Week 4 (July 04 - July 08)
+### Week 4 (July 11 - July 17)
+
+#### Done 
+* I added the 2 following parameters : max lag / User agent
+
+* Romanian mediawiki clone :  
+  * management of problem due to original language parameter error > NEED TO BE "RO" 
+  * Problem concerning Campaigns extension : 
+``` 
+MWUnknownContentModelException from line 203 of /var/www/html/includes/content/ContentHandlerFactory.php: The content model 'Campaign' is not registered on this wiki.
+See https://www.mediawiki.org/wiki/Content_handlers to find out which extensions handle this content model.
+#0 /var/www/html/includes/content/ContentHandlerFactory.php(272): MediaWiki\Content\ContentHandlerFactory->validateContentHandler('Campaign', NULL)
+#1 /var/www/html/includes/content/ContentHandlerFactory.php(191): MediaWiki\Content\ContentHandlerFactory->createContentHandlerFromHook('Campaign')
+#2 /var/www/html/includes/content/ContentHandlerFactory.php(97): MediaWiki\Content\ContentHandlerFactory->createForModelID('Campaign')
+#3 /var/www/html/includes/import/WikiImporter.php(1317): MediaWiki\Content\ContentHandlerFactory->getContentHandler('Campaign')
+#4 /var/www/html/includes/import/WikiImporter.php(1069): WikiImporter->getContentHandler('Campaign')
+#5 /var/www/html/includes/import/WikiImporter.php(1093): WikiImporter->makeContent(Object(Title), '13601906', Array)
+#6 /var/www/html/includes/import/WikiImporter.php(994): WikiImporter->processRevision(Array, Array)
+#7 /var/www/html/includes/import/WikiImporter.php(927): WikiImporter->handleRevision(Array)
+#8 /var/www/html/includes/import/WikiImporter.php(743): WikiImporter->handlePage()
+#9 /var/www/html/maintenance/importDump.php(354): WikiImporter->doImport()
+#10 /var/www/html/maintenance/importDump.php(286): BackupReader->importFromHandle(Resource id #759)
+#11 /var/www/html/maintenance/importDump.php(130): BackupReader->importFromFile('/var/data/dumps...')
+#12 /var/www/html/maintenance/doMaintenance.php(108): BackupReader->execute()
+#13 /var/www/html/maintenance/importDump.php(359): require_once('/var/www/html/m...')
+#14 {main}
+
+``` 
+* test of new API 
+
+
 ### Week 5 (July 11 - July 15)
 ### Week 6 (July 18 - July 22)
 ### First Evaluation: 25<sup>th</sup> July
