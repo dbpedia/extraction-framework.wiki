@@ -131,7 +131,7 @@ https://github.com/datalogism/extraction-framework/tree/gsoc-celian
 ### Week 4 (July 11 - July 17)
 
 #### Done 
-* I added the 2 following parameters : max lag / User agent
+
 
 * Romanian mediawiki clone :  
   * management of problem due to original language parameter error > NEED TO BE "RO" 
@@ -156,6 +156,9 @@ See https://www.mediawiki.org/wiki/Content_handlers to find out which extensions
 #14 {main}
 
 ``` 
+* I added the 2 following parameters : 
+   * I needed to fix universal config max lag / User agent
+
 * test of new API 
 
 
