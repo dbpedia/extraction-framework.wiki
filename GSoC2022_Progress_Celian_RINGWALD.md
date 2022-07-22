@@ -162,7 +162,45 @@ See https://www.mediawiki.org/wiki/Content_handlers to find out which extensions
 * test of new API 
 
 
-### Week 5 (July 11 - July 15)
+### Week 5 (July 18 - July 22)
+
+#### Test of the REST API 
+
+* I created a [script](https://github.com/datalogism/extraction-framework/blob/gsoc-celian/GSOC%20external%20ressources/scripts/test_RestAPI.py) that call the RESTAPI on the main dataset that i created by following the guidelines and more specifically the rate limit
+* I recorded the results [here](https://raw.githubusercontent.com/datalogism/extraction-framework/gsoc-celian/GSOC%20external%20ressources/scripts/rest_api_data.json) 
+* I aggregated them [here]() : in a nutshell > we got almost everything but we receive some disambiguisation errors (only type of error recorded) > Pb related to [redirect pages](https://www.mediawiki.org/wiki/Help:Redirects) parameter ? 
+
+#### LOG OF API ANSWERS
+
+* I created a dedicated log appender [here](https://github.com/datalogism/extraction-framework/blob/gsoc-celian/dump/src/test/resources/log4j.properties), this one is logging into the *logdir* path definded log file composed of json rows, one for each call
+
+#### Comparison of max-lag and user-agent parameters
+
+* First lesson learn : we need to give a user-agent header param > not really a good new because depending of our calling process we can be banished. 
+
+#### ISSUES : 
+
+* plain abstract problem : we have only a part of the process that are found in the stat for plain abstract 
+    * Reason : we cannot run together both test on plain and HTML without causing it...
+
+#### Mediawiki experiments
+
+* Romanian wiki : 
+   * Id of page given in dump are not the same than the id in the original wiki
+   * By runing the 1000 sample i freeze my app
+   * I got 100% success rate on 100 page BUT... i deleted it by mistake (shame on me)
+
+* Some fact arround the wikiclone : 
+   * The abstract is generally not victim of it but : Wikipedia is loading external data from Wikidata in Infoboxes [here a romanian example](https://ro.wikipedia.org/wiki/28787_Peterpinko) and also in Wikibase models [As Authority control one](https://en.wikipedia.org/wiki/Template:Authority_control)
+   * As mentioned in [this page](https://www.wikidata.org/wiki/Wikidata:How_to_use_data_on_Wikimedia_projects) : this is not possible to get it from a mediawiki clone, for getting it we must also mirroring wikidata ....
+ 
+* Using the Mediawiki only as parser :
+   * Only load Modules (ns 828) and templates (ns 10) into the mediawiki and use it for parsing wikicode !
+   * For Romanian it took less than 2h for Fr it seems to be less than a day (not finished to load)
+   * Find [here](https://github.com/datalogism/extraction-framework/tree/gsoc-celian/GSOC%20external%20ressources/API_answer) some API answers
+   * And [here](https://github.com/datalogism/extraction-framework/blob/gsoc-celian/GSOC%20external%20ressources/scripts/test_wikicode_parser.py)  the request shape 
+   
+
 ### Week 6 (July 18 - July 22)
 ### First Evaluation: 25<sup>th</sup> July
 
