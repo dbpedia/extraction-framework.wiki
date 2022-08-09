@@ -34,28 +34,7 @@ https://github.com/datalogism/extraction-framework/tree/gsoc-celian
 
 #### Test of Mykola/Marvin summary 
 
-* Parralel benchmark :  
-
-| extractor | parallel-process | time | nb pages |
-|-----------|------------------|------|----------|
-| nif       | 1                | 539  | 300      |
-| plain     | 1                | 228  | 300      |
-| nif       | 2                | 540  | 300      |
-| plain     | 2                | 230  | 300      |
-| nif       | 3                | 565  | 300      |
-| plain     | 3                | 248  | 300      |
-| nif       | 4                | 568  | 300      |
-| plain     | 4                | 230  | 300      |
-| nif       | 1                | 532  | 400      |
-| plain     | 1                | 240  | 400      |
-| nif       | 2                | 531  | 400      |
-| plain     | 2                | 228  | 400      |
-| nif       | 3                | 522  | 400      |
-| plain     | 3                | 240  | 400      |
-| nif       | 4                | 558  | 400      |
-| plain     | 4                | 281  | 400      |
-
-=> parallelizing it is useless !
+* Parralel benchmark : parallelizing seems useless due to rate limits
 
 * On all the dataset for el, sh, ro ,tr : 
 
@@ -74,29 +53,6 @@ https://github.com/datalogism/extraction-framework/tree/gsoc-celian
 * Monday : GSOC Meeting 2 
 * Creation of a script for creating test set of pages based on clickstream for a given lang : https://github.com/datalogism/extraction-framework/blob/gsoc-celian/dump/src/test/bash/create_custom_sample.sh
 * First TestSuite development for testing abstract extraction : https://github.com/datalogism/extraction-framework/blob/gsoc-celian/dump/src/test/scala/org/dbpedia/extraction/dump/ExtractionTestAbstract2.scala
-
-#### First results :
-
-| test_name                                          | lang | nb failed | nb pages | time   | type  |
-|----------------------------------------------------|------|-----------|----------|--------|-------|
-| htmlAbstract_baselist_fr_en_es_it_de_pt2022-07-01  | de   | 2         | 0        | 1.7    | html  |
-| htmlAbstract_baselist_fr_en_es_it_de_pt2022-07-01  | fr   | 3         | 0        | 1.1    | html  |
-| htmlAbstract_baselist_fr_en_es_it_de_pt2022-07-01  | it   | 1         | 0        | 1.1    | html  |
-| htmlAbstract_baselist_fr_en_es_it_de_pt2022-07-01  | es   | 1         | 0        | 1.12   | html  |
-| htmlAbstract_baselist_fr_en_es_it_de_pt2022-07-01  | en   | 23        | 4        | 1.5    | html  |
-| htmlAbstract_baselist_fr_en_es_it_de_pt2022-07-01  | pt   | 1         | 0        | 0.32   | html  |
-| plainAbstract_baselist_fr_en_es_it_de_pt2022-07-01 | de   | 2         | 0        | 0.3    | plain |
-| plainAbstract_baselist_fr_en_es_it_de_pt2022-07-01 | fr   | 3         | 0        | 0.3    | plain |
-| plainAbstract_baselist_fr_en_es_it_de_pt2022-07-01 | it   | 1         | 0        | 0.2    | plain |
-| plainAbstract_baselist_fr_en_es_it_de_pt2022-07-01 | es   | 1         | 0        | 0.2    | plain |
-| plainAbstract_baselist_fr_en_es_it_de_pt2022-07-01 | en   | 23        | 4        | 0.4    | plain |
-| plainAbstract_baselist_fr_en_es_it_de_pt2022-07-01 | pt   | 1         | 0        | 0.2    | plain |
-| htmlAbstract_en_top1000                            | en   | 988       | 12       | 14     | html  |
-| plainAbstract_en_top1000                           | en   | 998       | 2        | 13     | plain |
-| htmlAbstract_en_top100                             | en   | 90        | 10       | 3      | html  |
-| plainAbstract_en_top100                            | en   | 100       | 0        | 1      | plain |
-| plainAbstract_fr_top100                            | fr   | 99        | 1        | 2      | plain |
-| plainAbstract_fr_top1000                           | fr   | failed    | failed   | failed | plain |
 
 ### Week 3 (July 03 - July 11)
 
@@ -200,10 +156,16 @@ See https://www.mediawiki.org/wiki/Content_handlers to find out which extensions
    * Find [here](https://github.com/datalogism/extraction-framework/tree/gsoc-celian/GSOC%20external%20ressources/API_answer) some API answers
    * And [here](https://github.com/datalogism/extraction-framework/blob/gsoc-celian/GSOC%20external%20ressources/scripts/test_wikicode_parser.py)  the request shape 
    
+### Week 6 (July 25 - July 29)
 
-### Week 6 (July 18 - July 22)
-### First Evaluation: 25<sup>th</sup> July
+* Parsing of entire french dump with mediawiki clone done in 4 days
+* Experiment records : https://docs.google.com/spreadsheets/d/1JCMozvQ7oC_AkDuoCS1ZNlasaaUm8tWg/edit#gid=1770381193
+* MidWay repport : https://docs.google.com/document/d/101OvYuKvD4o9UPmLvuDkN5hgfupyfpVO/edit#
 
+
+### Week 7 (August 1 - August 5)
+
+* Mediawiki clone documentation ok : https://github.com/datalogism/mediawiki_docker
 
 
 
