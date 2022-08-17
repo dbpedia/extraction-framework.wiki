@@ -91,27 +91,7 @@ https://github.com/datalogism/extraction-framework/tree/gsoc-celian
 
 * Romanian mediawiki clone :  
   * management of problem due to original language parameter error > NEED TO BE "RO" 
-  * Problem concerning Campaigns extension : 
-``` 
-MWUnknownContentModelException from line 203 of /var/www/html/includes/content/ContentHandlerFactory.php: The content model 'Campaign' is not registered on this wiki.
-See https://www.mediawiki.org/wiki/Content_handlers to find out which extensions handle this content model.
-#0 /var/www/html/includes/content/ContentHandlerFactory.php(272): MediaWiki\Content\ContentHandlerFactory->validateContentHandler('Campaign', NULL)
-#1 /var/www/html/includes/content/ContentHandlerFactory.php(191): MediaWiki\Content\ContentHandlerFactory->createContentHandlerFromHook('Campaign')
-#2 /var/www/html/includes/content/ContentHandlerFactory.php(97): MediaWiki\Content\ContentHandlerFactory->createForModelID('Campaign')
-#3 /var/www/html/includes/import/WikiImporter.php(1317): MediaWiki\Content\ContentHandlerFactory->getContentHandler('Campaign')
-#4 /var/www/html/includes/import/WikiImporter.php(1069): WikiImporter->getContentHandler('Campaign')
-#5 /var/www/html/includes/import/WikiImporter.php(1093): WikiImporter->makeContent(Object(Title), '13601906', Array)
-#6 /var/www/html/includes/import/WikiImporter.php(994): WikiImporter->processRevision(Array, Array)
-#7 /var/www/html/includes/import/WikiImporter.php(927): WikiImporter->handleRevision(Array)
-#8 /var/www/html/includes/import/WikiImporter.php(743): WikiImporter->handlePage()
-#9 /var/www/html/maintenance/importDump.php(354): WikiImporter->doImport()
-#10 /var/www/html/maintenance/importDump.php(286): BackupReader->importFromHandle(Resource id #759)
-#11 /var/www/html/maintenance/importDump.php(130): BackupReader->importFromFile('/var/data/dumps...')
-#12 /var/www/html/maintenance/doMaintenance.php(108): BackupReader->execute()
-#13 /var/www/html/maintenance/importDump.php(359): require_once('/var/www/html/m...')
-#14 {main}
-
-``` 
+  * Problem concerning Campaigns extension 
 * I added the 2 following parameters : 
    * I needed to fix universal config max lag / User agent
 
@@ -166,6 +146,14 @@ See https://www.mediawiki.org/wiki/Content_handlers to find out which extensions
 ### Week 7 (August 1 - August 5)
 
 * Mediawiki clone documentation ok : https://github.com/datalogism/mediawiki_docker
+* Implementation test of a "retry after" sensitive pipeline > [see MediaWikiConnector4.scala](https://github.com/datalogism/extraction-framework/blob/gsoc-celian/core/src/main/scala/org/dbpedia/extraction/util/MediaWikiConnector4.scala)
+* Comparison of the plain text answers of the old and the new APIs
+* Implementation and test of the gzip parameter 
 
+### Week 8 (August 8 - August 12)
+* Implementation of a working hard coded new API MWC connector : [MediaWikiConnector3.scala](https://github.com/datalogism/extraction-framework/blob/gsoc-celian/core/src/main/scala/org/dbpedia/extraction/util/MediaWikiConnector4.scala)
+* Comparison of the HTML code answers of the old and the new APIs : [Midway repport - HTML content part](https://docs.google.com/document/d/101OvYuKvD4o9UPmLvuDkN5hgfupyfpVO/edit#)
+* Adaptation of the [HTMLNifExtractor](https://github.com/datalogism/extraction-framework/blob/gsoc-celian/core/src/main/scala/org/dbpedia/extraction/nif/HtmlNifExtractor2.scala) / [WikipediaNifExtractor](https://github.com/datalogism/extraction-framework/blob/gsoc-celian/core/src/main/scala/org/dbpedia/extraction/nif/WikipediaNifExtractor2.scala) / [LinkExtractor](https://github.com/datalogism/extraction-framework/blob/gsoc-celian/core/src/main/java/org/dbpedia/extraction/nif/LinkExtractor.java)
 
+### Week 9 (August 15 - August 19)
 
