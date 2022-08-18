@@ -151,9 +151,22 @@ https://github.com/datalogism/extraction-framework/tree/gsoc-celian
 * Implementation and test of the gzip parameter 
 
 ### Week 8 (August 8 - August 12)
-* Implementation of a working hard coded new API MWC connector : [MediaWikiConnector3.scala](https://github.com/datalogism/extraction-framework/blob/gsoc-celian/core/src/main/scala/org/dbpedia/extraction/util/MediaWikiConnector4.scala)
-* Comparison of the HTML code answers of the old and the new APIs : [Midway repport - HTML content part](https://docs.google.com/document/d/101OvYuKvD4o9UPmLvuDkN5hgfupyfpVO/edit#)
+
+#### NEW API IMMPLEMENTATION
+
+* [MediaWikiConnector3.scala](https://github.com/datalogism/extraction-framework/blob/gsoc-celian/core/src/main/scala/org/dbpedia/extraction/util/MediaWikiConnector4.scala) 
+* HTML answer parsing ok > readInAbstractHTML
+* but problems with parameter "redirect=true" and OutputStreamWriter 
+
+#### Comparison of the HTML code answers 
+* [Midway repport - HTML content part](https://docs.google.com/document/d/101OvYuKvD4o9UPmLvuDkN5hgfupyfpVO/edit#)
+* Different structures of HTML
+* Links parsing problem solved
+* Test en sample 1000 > 
+988 abstracts  only ok with parsing error : 
+<http://dbpedia.org/resource/Javier_Bardem> <http://dbpedia.org/ontology/abstract> "Javier Ángel Encinas Bardem (\"},\"2\":{\"wt\":\"lang\"}},\"i\":0}}]}' id=\"mwDQ\">Spanish: ; born 1 March 1969) is a Spanish actor. Known for his roles in and foreign films, he has received , including an , a , and a . Bardem won the for his performance as the assassin in the ' modern western drama film (2007). He also received critical acclaim for his roles in films such as (1992), (1995), (1997), (2002), and (2004). He has also starred in 's romantic drama (2008), 's spy film (2012), 's drama (2013), 's film (2017), 's mystery drama (2018) and 's science fiction drama (2021). Bardem's other Oscar-nominated performances include 's (2000), 's (2010), and 's (2021). He is the first Spanish actor to be nominated for an Academy Award ( for Before Night Falls in 2001), as well as the first and only Spanish actor to win one ( for in 2008). He is also the recipient of a , two , and six . In January 2018, Bardem became ambassador of for the protection of ."@en .
 * Adaptation of the [HTMLNifExtractor](https://github.com/datalogism/extraction-framework/blob/gsoc-celian/core/src/main/scala/org/dbpedia/extraction/nif/HtmlNifExtractor2.scala) / [WikipediaNifExtractor](https://github.com/datalogism/extraction-framework/blob/gsoc-celian/core/src/main/scala/org/dbpedia/extraction/nif/WikipediaNifExtractor2.scala) / [LinkExtractor](https://github.com/datalogism/extraction-framework/blob/gsoc-celian/core/src/main/java/org/dbpedia/extraction/nif/LinkExtractor.java)
+
 
 ### Week 9 (August 15 - August 19)
 
