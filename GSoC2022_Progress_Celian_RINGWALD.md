@@ -13,9 +13,10 @@ DBpedia provides monthly releases produced by the DBpedia Extraction Framework. 
 * Dimitris Kontokostas
 
 ## My working fork and the associated branch
-https://github.com/datalogism/extraction-framework/tree/gsoc-celian
+* https://github.com/datalogism/extraction-framework/tree/gsoc-celian
+* https://github.com/datalogism/extraction-framework/tree/gsoc-celian_clean
 
-
+## PROGRESS 
 ### Bonding period 
 * intiate a working space : github fork + wiki preparation
 * first play with Wikimedia on docker > https://github.com/datalogism/mediawiki_docker
@@ -186,3 +187,20 @@ https://github.com/datalogism/extraction-framework/tree/gsoc-celian
 * Clean code of WikipediaNifExtractor by creating an abstract class [WikipediaNifExtractor](https://github.com/datalogism/extraction-framework/blob/gsoc-celian_clean/core/src/main/scala/org/dbpedia/extraction/nif/WikipediaNifExtractor.scala) extended for the REST API case into [WikipediaNifExtractor2](https://github.com/datalogism/extraction-framework/blob/gsoc-celian_clean/core/src/main/scala/org/dbpedia/extraction/nif/WikipediaNifExtractor2.scala) 
 * Clean code of the MediaWikiConnectors by creating an abstract class [MediaWikiConnectorAbstract](https://github.com/datalogism/extraction-framework/blob/gsoc-celian_clean/core/src/main/scala/org/dbpedia/extraction/util/MediaWikiConnectorAbstract.scala), extended for [MWC API](https://github.com/datalogism/extraction-framework/blob/gsoc-celian_clean/core/src/main/scala/org/dbpedia/extraction/util/MediaWikiConnector2.scala) and for the [REST MWC API](https://github.com/datalogism/extraction-framework/blob/gsoc-celian_clean/core/src/main/scala/org/dbpedia/extraction/util/MediaWikiConnectorRest.scala)
 * Pushing all API parameters into the config files : [extraction.nif.abstracts.properties](https://github.com/datalogism/extraction-framework/blob/gsoc-celian_clean/dump/src/test/resources/extraction-configs/extraction.nif.abstracts.properties) and [extraction.plain.abstracts.properties](https://github.com/datalogism/extraction-framework/blob/gsoc-celian_clean/dump/src/test/resources/extraction-configs/) 
+
+## What i have done 
+
+* A benchmark of the different possible API configuration
+* I created a [MediaWiki Clone](https://github.com/datalogism/mediawiki_docker) for creating a local API 
+* I adapted the "old API" to the [guidelines](https://www.mediawiki.org/wiki/API:Etiquette) allowing us to avoid the rate limits problem we got at the beginning of the project
+* I also added to the "old API" a better retry-after and an incremental maxlag mechanisms
+* I implemented a way to use the [mediawiki rest API](https://en.wikipedia.org/api/rest_v1/#/Page%20content) into the DIEF and i solved the different problems related to the new structure of it answer 
+
+## Possible extension of the current work 
+
+
+* Concerning the "Old Wikimedia" API, I didn't implemented a solution integrating the generator ([cf rate limit paragraph of the guidelines](https://en.wikipedia.org/api/rest_v1/#/Page%20content)), because of the DIEF process. Indeed each Wikipedia articles is proceed one by one for enabling parallelization.
+* I didn't worked at all on a smart update strategy as exposed into the proposal. It is still possible to think a solution taking account of the last release
+* For the moment the chose of a given API is given by the configuration, we could imagine to dynamically call one API depending on the answers time...
+* The Rest API could also imitate a maxlag mechanism if we control and play on the request calls
+ 
