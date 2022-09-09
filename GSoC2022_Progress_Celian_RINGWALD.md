@@ -176,7 +176,7 @@ https://github.com/datalogism/extraction-framework/tree/gsoc-celian
 
 ### Week 10 (August 15 - August 19)
 
-* Benchmark the APIs with different configurations on a sample of 1000 english pages > [cf ](https://docs.google.com/spreadsheets/d/1JCMozvQ7oC_AkDuoCS1ZNlasaaUm8tWg/edit?usp=sharing&ouid=104536663383791851600&rtpof=true&sd=true)
+* Benchmark the APIs with different configurations on a sample of 1000 english pages > [cf LastTestMadeOnEN sheet](https://docs.google.com/spreadsheets/d/1JCMozvQ7oC_AkDuoCS1ZNlasaaUm8tWg/edit?usp=sharing&ouid=104536663383791851600&rtpof=true&sd=true)
 * Merging different MWC old API implementations (retry-after, max-lag incrementation process) into [MediaWikiConnector2.scala](https://github.com/datalogism/extraction-framework/blob/gsoc-celian_clean/core/src/main/scala/org/dbpedia/extraction/util/MediaWikiConnector2.scala)
 
 ### Week 11 (September 4 - September 9)
