@@ -168,5 +168,20 @@ https://github.com/datalogism/extraction-framework/tree/gsoc-celian
 * Adaptation of the [HTMLNifExtractor](https://github.com/datalogism/extraction-framework/blob/gsoc-celian/core/src/main/scala/org/dbpedia/extraction/nif/HtmlNifExtractor2.scala) / [WikipediaNifExtractor](https://github.com/datalogism/extraction-framework/blob/gsoc-celian/core/src/main/scala/org/dbpedia/extraction/nif/WikipediaNifExtractor2.scala) / [LinkExtractor](https://github.com/datalogism/extraction-framework/blob/gsoc-celian/core/src/main/java/org/dbpedia/extraction/nif/LinkExtractor.java)
 
 
-### Week 9 (August 15 - August 19)
+### Week 9 (August 22 - August 26)
 
+* Parsing error of mw-data included into REST API answer still not fixed   
+* Commit all the changes to https://github.com/datalogism/extraction-framework/tree/gsoc-celian_clean branch
+
+
+### Week 10 (August 15 - August 19)
+
+* Benchmark the APIs with different configurations on a sample of 1000 english pages > [cf ](https://docs.google.com/spreadsheets/d/1JCMozvQ7oC_AkDuoCS1ZNlasaaUm8tWg/edit?usp=sharing&ouid=104536663383791851600&rtpof=true&sd=true)
+* Merging different MWC old API implementations (retry-after, max-lag incrementation process) into [MediaWikiConnector2.scala](https://github.com/datalogism/extraction-framework/blob/gsoc-celian_clean/core/src/main/scala/org/dbpedia/extraction/util/MediaWikiConnector2.scala)
+
+### Week 11 (September 4 - September 9)
+
+* Fix the parsing error of the REST API answer by deleting mw-data attributes into getJsoupDoc function [of HtmlNifExtractor.scala](https://github.com/datalogism/extraction-framework/blob/1ffa9f4448842b4df26079da8286871cbfc46d38/core/src/main/scala/org/dbpedia/extraction/nif/HtmlNifExtractor.scala#L344)
+* Clean code of WikipediaNifExtractor by creating an abstract class [WikipediaNifExtractor](https://github.com/datalogism/extraction-framework/blob/gsoc-celian_clean/core/src/main/scala/org/dbpedia/extraction/nif/WikipediaNifExtractor.scala) extended for the REST API case into [WikipediaNifExtractor2](https://github.com/datalogism/extraction-framework/blob/gsoc-celian_clean/core/src/main/scala/org/dbpedia/extraction/nif/WikipediaNifExtractor2.scala) 
+* Clean code of the MediaWikiConnectors by creating an abstract class [MediaWikiConnectorAbstract](https://github.com/datalogism/extraction-framework/blob/gsoc-celian_clean/core/src/main/scala/org/dbpedia/extraction/util/MediaWikiConnectorAbstract.scala), extended for [MWC API](https://github.com/datalogism/extraction-framework/blob/gsoc-celian_clean/core/src/main/scala/org/dbpedia/extraction/util/MediaWikiConnector2.scala) and for the [REST MWC API](https://github.com/datalogism/extraction-framework/blob/gsoc-celian_clean/core/src/main/scala/org/dbpedia/extraction/util/MediaWikiConnectorRest.scala)
+* Pushing all API parameters into the config files : [extraction.nif.abstracts.properties](https://github.com/datalogism/extraction-framework/blob/gsoc-celian_clean/dump/src/test/resources/extraction-configs/extraction.nif.abstracts.properties) and [extraction.plain.abstracts.properties](https://github.com/datalogism/extraction-framework/blob/gsoc-celian_clean/dump/src/test/resources/extraction-configs/) 
