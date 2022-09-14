@@ -193,6 +193,14 @@ I am Célian Ringwald, research engineer in charge of the [French DBpedia chapte
 * Clean code of the MediaWikiConnectors by creating an abstract class [MediaWikiConnectorAbstract](https://github.com/datalogism/extraction-framework/blob/gsoc-celian_clean/core/src/main/scala/org/dbpedia/extraction/util/MediaWikiConnectorAbstract.scala), extended for [MWC API](https://github.com/datalogism/extraction-framework/blob/gsoc-celian_clean/core/src/main/scala/org/dbpedia/extraction/util/MediaWikiConnector2.scala) and for the [REST MWC API](https://github.com/datalogism/extraction-framework/blob/gsoc-celian_clean/core/src/main/scala/org/dbpedia/extraction/util/MediaWikiConnectorRest.scala)
 * Pushing all API parameters into the config files : [extraction.nif.abstracts.properties](https://github.com/datalogism/extraction-framework/blob/gsoc-celian_clean/dump/src/test/resources/extraction-configs/extraction.nif.abstracts.properties) and [extraction.plain.abstracts.properties](https://github.com/datalogism/extraction-framework/blob/gsoc-celian_clean/dump/src/test/resources/extraction-configs/) 
 
+### Week 12 (September 12 - September 15)
+
+* Correction of parsing errors due to data-mw parsing with Jsoup : HTML entites were parsed before as result the simple quote inside the data-mw attributes. I firstly fixed it with a unstable regexpr and i finally found a way to fix it simply by deleting a html placed in the wrong place...
+* Correction of an other parsing errors in Plain abstract extraction parsing process : in some case <?xml version="1.0">?> header is misteriously return without the first caracters...
+* Test of every functions on RO, FR and EN language
+* Cleaning the code and final pull request 
+* End of report writing 
+
 ## What i have done 
 
 * A benchmark of the different possible API configuration
