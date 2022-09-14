@@ -6,6 +6,7 @@ DBpedia provides monthly releases produced by the DBpedia Extraction Framework. 
 * Link to the project seed : https://forum.dbpedia.org/t/developing-a-new-dbpedia-abstract-extraction-gsoc2022/1620
 * Link to the proposal : https://summerofcode.withgoogle.com/media/user/8129e10aed83/proposal/d8mMiYASojjvUVPv.pdf
 * Project Tracker : https://docs.google.com/spreadsheets/d/1kMGiDM71Qz4cZNdw86UfpqIDR6dIrieeeOV8b3PimQk/edit#gid=1703594761
+* Link to Pull request : https://github.com/dbpedia/extraction-framework/pull/740
 
 ## Mentors
 * Mykola Medynskyi
