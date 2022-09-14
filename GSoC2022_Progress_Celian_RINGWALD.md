@@ -18,8 +18,7 @@ DBpedia provides monthly releases produced by the DBpedia Extraction Framework. 
 I am Célian Ringwald, research engineer in charge of the [French DBpedia chapter](https://fr.dbpedia.org) at [Inria](https://www.inria.fr/en) in the [Wimmics team](wimmics.inria.fr/). My topic of research is mainly related to NLP and Semantic Web questions, having an access to abstract of Wikipedia (and more broadly to the textual content of it) trough DBpedia is a very important milestone in my perspective
 
 ## My working fork and the associated branch
-* https://github.com/datalogism/extraction-framework/tree/gsoc-celian
-* https://github.com/datalogism/extraction-framework/tree/gsoc-celian_clean
+* https://github.com/datalogism/extraction-framework
 
 
 ## PROGRESS 
